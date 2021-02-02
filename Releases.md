@@ -1,4 +1,3 @@
-## Releases
 When the extension is ready for release:
 * Perform final testing of critical paths
 * Add release-specific changes (version bump, readme.txt, changelog.txt, etc.) to a branch named `release/VERSION`
