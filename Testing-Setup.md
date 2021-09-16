@@ -1,6 +1,8 @@
-Before being able to test purchases with the PayPal Payments gateway, you’ll need a sandbox business and customer/buyer account as well as a REST API app.
+Before being able to test purchases with the PayPal Payments gateway, you’ll need a sandbox business and customer/buyer account as well as a sandbox REST API app.
 
-**How to Create a Sandbox Business Account?**
+If you have signed up for a PayPal Developer account, it should already include a sandbox business account and a default REST API app which you can use for testing purposes as long as the REST API app is [correctly configured](#how-to-create-a-rest-api-app). If you want to use those for testing WooCommerce PayPal Payments, skip to [How to obtain my Sandbox API Credentials?](#how-to-obtain-my-sandbox-api-credentials).
+
+#### How to Create a Sandbox Business Account?
 
 Here’s how to create a Sandbox Business Account for PayPal Payments
 
@@ -12,7 +14,7 @@ Here’s how to create a Sandbox Business Account for PayPal Payments
 1. Click “Create” to finish creating your Sandbox Business Account
 1. You can find your new Sandbox Business Account in your list of sandbox accounts
 
-**How to Create a Sandbox Customer Account?**
+#### How to Create a Sandbox Customer Account?
 
 Here’s how to create Sandbox Customer/Buyer Account for PayPal Payments:
 
@@ -23,7 +25,7 @@ Here’s how to create Sandbox Customer/Buyer Account for PayPal Payments:
 1. Click “Create” to finish creating your Sandbox Customer Account
 1. You can find your new Sandbox Customer Account in your list of sandbox accounts
 
-**How to create a REST API app?**
+#### How to create a REST API app?
 
 Here’s how to create a REST API app:
 
@@ -37,7 +39,7 @@ Here’s how to create a REST API app:
 1. Scroll down to "App feature options" and make sure "Accept payments" is checked off
 1. Click "Advanced options" and make sure both "Vault" and "Billing agreements" are checked off ([screenshot](https://d.pr/i/cUlXa5))
 
-**Sandbox API Credentials**
+#### How to obtain my Sandbox API Credentials?
 
 In order to process the checkout and test purchases, you will need a valid set of PayPal Sandbox API Credentials. Specifically, you will need:
 
