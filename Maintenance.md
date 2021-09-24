@@ -12,7 +12,8 @@ Resources
 * https://wordpress.org/news/
 ### Coding Standards
 * Follow WooCommerce coding standards
-* Use `trunk` as the base branch
+* Use `trunk` as the base branch for all work going into the next release (Current + 1).
+* If there's work going into the release right after the next one (Current + 2), those PRs should use a `bleeding` or `develop` branch as base and `bleeding` or `develop` should be merged back into `trunk` right after Current + 1 is released.
 ### Code Review
 * Each PR should receive at least one review by a person who is not the author before merge
 * Do not squash merge
