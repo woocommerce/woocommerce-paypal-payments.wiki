@@ -43,18 +43,18 @@ add_filter('woocommerce_paypal_payments_supported_country_card_matrix', static f
 
 ### Modify the order creation request body data
 
-## apply_filters( 'ppcp_create_order_request_body_data', array $data )
+**apply_filters( 'ppcp_create_order_request_body_data', array $data )**
 Filters the order creation request body data.
 
-### Parameters
+**Parameters**
 
 **$data**. (array) The order creation request body data.
 
-### More Information
+**More Information**
 
 The filter will allow to modify the request body data before it is sent to PayPal. The structured data is created in regards of how PayPal API expects it so if after modification it contains the incorrect parts then the error message will be shown.
 
-### Example
+**Example**
 
 Filter is used to modify the **Brand Name**  to be _New Brand Name_
 
