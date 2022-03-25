@@ -1,10 +1,75 @@
+### Adding modules and accessing the plugin container
+To access the container from the outside, add your module using a filter provided below. 
+
+Inside your module, you will be able to access and extend or modify the container. 
+This is a simplified example:
+
+//composer.json
+```json
+{
+  "name": "vendor_name/test-plugin",
+  "description": "description",
+  "minimum-stability": "stable",
+  "require": {
+    "dhii/module-interface": "0.3.x-dev"
+  }
+}
+```
+//your-plugin.php
+```php
+$module = new class implements Dhii\Modular\Module\ModuleInterface{
+	public function setup(): ServiceProviderInterface
+	{
+		return new ServiceProvider(
+			[], //place here your services you want to add to container,
+                        [] // place here your extensions to replace existing container services (see links below for more details).
+		);
+	}
+	
+	public function run(ContainerInterface $c): void
+	{
+                //here you can get the container instance and do something with it.
+		add_action('admin_notices', function() use ($c){
+			$c->get('admin-notices.renderer')->render();
+		});
+	}
+};
+
+add_filter('woocommerce_paypal_payments_modules', function($modules) use ($module) {
+	array_push($modules, $module);
+	
+	return $modules;
+});
+```
+See https://github.com/container-interop/service-provider and  https://github.com/Dhii/module-interface for more details.
+
+### Change button placement via render hooks
+The default smart button placement can be modified with these available render hooks:
+* `woocommerce_paypal_payments_checkout_button_renderer_hook`,
+* `woocommerce_paypal_payments_checkout_dcc_renderer_hook`,
+* `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`,
+* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`,
+* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`,
+* `woocommerce_paypal_payments_single_product_renderer_hook`.
+
+Example filter to display the smart buttons on the single product page above the `add to cart` button:
+```php
+add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
+    return 'woocommerce_before_add_to_cart_quantity';
+});
+```
+
 ### Add advanced credit and debit card (ACDC) countries
+PayPal Payments enables the PayPal Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
+
+The filters below extend the supported country and currency list from within the plugin. Whether or not the PayPal account is operating from an supported or unsupported region, PayPal must first approve [the application for advanced card payments](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-card-processing-acdc).
 
 `woocommerce_paypal_payments_supported_country_currency_matrix` - To filter supported countries and their currencies.
+
 `woocommerce_paypal_payments_supported_country_card_matrix` - To filter supported countries and their cards.
 
 Here is the example of how the filters can be used to allow ACDC for Singapore.
-```
+```php
 add_filter('woocommerce_paypal_payments_supported_country_currency_matrix', static function(array $countries): array {
 
     $countries['SG'] = [
@@ -58,7 +123,7 @@ The filter will allow to modify the request body data before it is sent to PayPa
 
 Filter is used to modify the **Brand Name**  to be _New Brand Name_
 
-```
+```php
 add_filter('ppcp_create_order_request_body_data', static function (array $data): array {
     $data['application_context']['brand_name'] = 'New Brand Name';
     return $data;
