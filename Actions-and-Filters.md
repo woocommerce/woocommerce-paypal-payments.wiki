@@ -45,12 +45,12 @@ See https://github.com/container-interop/service-provider and  https://github.co
 
 ### Change button placement via render hooks
 The default smart button placement can be modified with these available render hooks:
-* `woocommerce_paypal_payments_checkout_button_renderer_hook`,
-* `woocommerce_paypal_payments_checkout_dcc_renderer_hook`,
-* `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`,
-* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`,
-* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`,
-* `woocommerce_paypal_payments_single_product_renderer_hook`.
+* `woocommerce_paypal_payments_checkout_button_renderer_hook`
+* `woocommerce_paypal_payments_checkout_dcc_renderer_hook`
+* `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`
+* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`
+* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
+* `woocommerce_paypal_payments_single_product_renderer_hook`
 
 Example filter to display the smart buttons on the single product page above the `add to cart` button:
 ```php
