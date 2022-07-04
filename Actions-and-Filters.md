@@ -134,3 +134,12 @@ Result:
 <img width="714" alt="Screen Shot 2022-03-16 at 15 58 19" src="https://user-images.githubusercontent.com/11319597/158586603-678e148b-938e-4fa6-981d-4aad8e2dbdb1.png">
 
 
+### Disable basic Checkout form field validation before creating the PayPal order
+PayPal Payments [version 1.9.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/1.9.0) added a basic form field validation to improve the behavior outlined in [#513](https://github.com/woocommerce/woocommerce-paypal-payments/issues/513).
+
+This basic validation will prevent the user from attempting the payment by throwing a generic error when not all fields are filled (e.g. terms checkbox). 
+
+The feature is enabled by default and can be disabled with the filter below:
+```php
+add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_false' );
+```
