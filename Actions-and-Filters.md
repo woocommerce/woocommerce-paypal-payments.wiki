@@ -59,6 +59,8 @@ add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function(
 });
 ```
 
+[This page](https://premmerce.com/woocommerce-hooks-guide/) lists all available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
+
 ### Add advanced credit and debit card (ACDC) countries
 PayPal Payments enables the PayPal Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
 
