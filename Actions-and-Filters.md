@@ -145,3 +145,18 @@ The feature is enabled by default and can be disabled with the filter below:
 ```php
 add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_false' );
 ```
+
+### Disable smart buttons on the single product page for specific products 
+
+The `woocommerce_paypal_payments_product_supports_payment_request_button` hook can be used to hide the smart buttons on specific product pages. In the example below, the buttons are hidden for subscription-type products:
+
+```php
+function ppcp_remove_single_product_buttons( $enable_button, $product ){
+    if ( $product->is_type( 'subscription' ) ) {
+       $enable_button = false;
+    }
+    return $enable_button;
+}
+add_action( 'woocommerce_paypal_payments_product_supports_payment_request_button', 'ppcp_remove_single_product_buttons', 10, 2 );
+```
+The Cart, Mini Cart, and Checkout buttons are not affected by this filter.
