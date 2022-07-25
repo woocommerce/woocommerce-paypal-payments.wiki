@@ -110,7 +110,7 @@ add_filter('woocommerce_paypal_payments_supported_country_card_matrix', static f
 
 ### Modify the order creation request body data
 
-**apply_filters( 'ppcp_create_order_request_body_data', array $data )**
+`apply_filters( 'ppcp_create_order_request_body_data', array $data )`
 Filters the order creation request body data.
 
 **Parameters**
