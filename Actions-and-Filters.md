@@ -160,3 +160,22 @@ function ppcp_remove_single_product_buttons( $enable_button, $product ){
 add_action( 'woocommerce_paypal_payments_product_supports_payment_request_button', 'ppcp_remove_single_product_buttons', 10, 2 );
 ```
 The Cart, Mini Cart, and Checkout buttons are not affected by this filter.
+
+### Adding a gateway icon
+
+As long as PayPal Payments does not come with a default payment gateway icon, you can add one with a filter like the one below.
+Exchange the URL for any icon URL you prefer.
+```php
+function woocommerce_paypal_payments_gateway_icon( $icon, $id ) {
+    if ( $id === 'ppcp-gateway' ) {
+        return '<img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal Payments" />'; 
+	}
+    if ( $id === 'ppcp-pay-upon-invoice-gateway' ) {
+        return '<img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal Payments" />'; 	
+    } else {
+        return $icon;
+    }
+}
+add_filter( 'woocommerce_gateway_icon', 'woocommerce_paypal_payments_gateway_icon', 10, 2 );
+```
+The PayPal Card Processing feature has a selection of default credit card icons.
