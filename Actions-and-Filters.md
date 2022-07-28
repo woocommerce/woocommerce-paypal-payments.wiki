@@ -164,7 +164,7 @@ The Cart, Mini Cart, and Checkout buttons are not affected by this filter.
 ### Adding a gateway icon
 
 As long as PayPal Payments does not come with a default payment gateway icon, you can add one with a filter like the one below.
-Exchange the URL for any icon URL you prefer.
+Exchange the URL for any icon URL you prefer. The `ppcp-pay-upon-invoice-gateway` is only relevant for merchants from Germany.
 ```php
 function woocommerce_paypal_payments_gateway_icon( $icon, $id ) {
     if ( $id === 'ppcp-gateway' ) {
