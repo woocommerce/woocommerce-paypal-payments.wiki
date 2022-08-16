@@ -55,9 +55,10 @@ The default smart button placement can be modified with these available render h
 Example filter to display the smart buttons on the single product page below the `add to cart` button:
 ```php
 add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
-    return 'woocommerce_after_add_to_cart_quantity';
+    return 'woocommerce_after_add_to_cart_button';
 });
 ```
+Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.
 
 [This page](https://premmerce.com/woocommerce-hooks-guide/) lists all available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
 
