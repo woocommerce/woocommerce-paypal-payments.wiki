@@ -52,10 +52,10 @@ The default smart button placement can be modified with these available render h
 * `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
 * `woocommerce_paypal_payments_single_product_renderer_hook`
 
-Example filter to display the smart buttons on the single product page above the `add to cart` button:
+Example filter to display the smart buttons on the single product page below the `add to cart` button:
 ```php
 add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
-    return 'woocommerce_before_add_to_cart_quantity';
+    return 'woocommerce_after_add_to_cart_quantity';
 });
 ```
 
