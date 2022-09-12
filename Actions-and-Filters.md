@@ -182,3 +182,21 @@ add_filter( 'woocommerce_gateway_icon', 'woocommerce_paypal_payments_gateway_ico
 The `ppcp-pay-upon-invoice-gateway` is only relevant for merchants from Germany.
 
 The PayPal Card Processing feature already provides a selection of default credit card icons depending on the eligibility.
+
+
+### Add custom Tracking Carrier/Status
+
+PayPal Payments offers a Tracking integration to send shipment data to PayPal.
+These filters can add a new carrier and a new shipping status:
+```php
+
+add_filter('ppcp_tracking_carriers', static function(array $carriers): array {
+    $carriers['DE']['items']['custom'] = 'Custom';
+    return $carriers;
+});
+
+add_filter('ppcp_tracking_statuses', static function(array $statuses): array {
+    $statuses['custom'] = 'Custom';
+    return $statuses;
+});
+```
