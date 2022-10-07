@@ -205,8 +205,10 @@ add_filter('ppcp_tracking_statuses', static function(array $statuses): array {
 
 **Parameters**
 
-**$data**. (array) The tracking data. (transaction_id, status, tracking_number, carrier)
+**$data**. (array) The tracking data. (_transaction_id_, _status_, _tracking_number_, _carrier_)
+
 Please note: Status can only be changed to the [values PayPal allows](https://developer.paypal.com/docs/tracking/reference/shipping-status/)
+
 Please note: Carrier can only be changed to the [values PayPal allows](https://developer.paypal.com/docs/tracking/reference/carriers/)
 
 **More Information**
