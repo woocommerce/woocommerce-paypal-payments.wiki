@@ -211,6 +211,8 @@ Please note: Status can only be changed to the [values PayPal allows](https://de
 
 Please note: Carrier can only be changed to the [values PayPal allows](https://developer.paypal.com/docs/tracking/reference/carriers/)
 
+**$order_id**. (int) The WooCommerce Order ID.
+
 **More Information**
 
 The filter will allow to modify the tracking data before it is sent to PayPal. The structured data is created in regards of how PayPal API expects it so if after modification it contains the incorrect parts then the error message will be shown.
