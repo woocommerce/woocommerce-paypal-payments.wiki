@@ -200,3 +200,35 @@ add_filter('ppcp_tracking_statuses', static function(array $statuses): array {
     return $statuses;
 });
 ```
+
+### Modify tracking data before creating/updating in PayPal
+
+**Parameters**
+
+**$data**. (array) The tracking data. (transaction_id, status, tracking_number, carrier)
+Please note: Status can only be changed to the [values PayPal allows](https://developer.paypal.com/docs/tracking/reference/shipping-status/)
+Please note: Carrier can only be changed to the [values PayPal allows](https://developer.paypal.com/docs/tracking/reference/carriers/)
+
+**More Information**
+
+The filter will allow to modify the tracking data before it is sent to PayPal. The structured data is created in regards of how PayPal API expects it so if after modification it contains the incorrect parts then the error message will be shown.
+
+**Example**
+
+Filter is used to modify the **Status**  to be _DELIVERED_ when adding for first time.
+
+```php
+add_filter('woocommerce_paypal_payments_tracking_data_before_sending', static function(array $data, int $order_id){
+    $data['status'] = "DELIVERED";
+    return $data;
+});
+```
+
+Filter is used to modify the **Status**  to be _DELIVERED_ when updating the existing tracking.
+
+```php
+add_filter('woocommerce_paypal_payments_tracking_data_before_update', static function(array $data, int $order_id){
+    $data['status'] = "DELIVERED";
+    return $data;
+});
+```
