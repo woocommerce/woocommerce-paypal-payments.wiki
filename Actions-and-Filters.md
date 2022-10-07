@@ -236,3 +236,45 @@ add_filter('woocommerce_paypal_payments_tracking_data_before_update', static fun
     return $data;
 });
 ```
+
+### Action: before/after tracking is added/updated
+
+**Parameters**
+
+**$order_id**. (int) The WooCommerce Order ID.
+
+**$data**. (array) The tracking data. (_transaction_id_, _status_, _tracking_number_, _carrier_)
+
+**More Information**
+
+The action will allow to hook when tracking information is about to be added/updated or after it is added/updated.
+
+**Example**
+
+Before:
+
+```php
+add_filter('woocommerce_paypal_payments_before_tracking_is_added', static function(int $order_id, array $data){
+    ///do whatever is needed
+});
+```
+
+```php
+add_filter('woocommerce_paypal_payments_before_tracking_is_updated', static function(int $order_id, array $data){
+    ///do whatever is needed
+});
+```
+
+After:
+
+```php
+add_filter('woocommerce_paypal_payments_after_tracking_is_added', static function(int $order_id, array $data){
+    ///do whatever is needed
+});
+```
+
+```php
+add_filter('woocommerce_paypal_payments_after_tracking_is_updated', static function(int $order_id, array $data){
+    ///do whatever is needed
+});
+```
