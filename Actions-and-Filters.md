@@ -225,7 +225,7 @@ Filter is used to modify the **Status**  to be _DELIVERED_ when adding for first
 add_filter('woocommerce_paypal_payments_tracking_data_before_sending', static function(array $data, int $order_id){
     $data['status'] = "DELIVERED";
     return $data;
-});
+}, 10, 2);
 ```
 
 Filter is used to modify the **Status**  to be _DELIVERED_ when updating the existing tracking.
@@ -234,7 +234,7 @@ Filter is used to modify the **Status**  to be _DELIVERED_ when updating the exi
 add_filter('woocommerce_paypal_payments_tracking_data_before_update', static function(array $data, int $order_id){
     $data['status'] = "DELIVERED";
     return $data;
-});
+}, 10, 2);
 ```
 
 ### Action: before/after tracking is added/updated
@@ -256,13 +256,13 @@ Before:
 ```php
 add_filter('woocommerce_paypal_payments_before_tracking_is_added', static function(int $order_id, array $data){
     ///do whatever is needed
-});
+}, 10, 2);
 ```
 
 ```php
 add_filter('woocommerce_paypal_payments_before_tracking_is_updated', static function(int $order_id, array $data){
     ///do whatever is needed
-});
+}, 10, 2);
 ```
 
 After:
@@ -270,11 +270,11 @@ After:
 ```php
 add_filter('woocommerce_paypal_payments_after_tracking_is_added', static function(int $order_id, array $data){
     ///do whatever is needed
-});
+}, 10, 2);
 ```
 
 ```php
 add_filter('woocommerce_paypal_payments_after_tracking_is_updated', static function(int $order_id, array $data){
     ///do whatever is needed
-});
+}, 10, 2);
 ```
