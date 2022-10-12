@@ -254,13 +254,13 @@ The action will allow to hook when tracking information is about to be added/upd
 Before:
 
 ```php
-add_filter('woocommerce_paypal_payments_before_tracking_is_added', static function(int $order_id, array $data){
+add_action('woocommerce_paypal_payments_before_tracking_is_added', static function(int $order_id, array $data){
     ///do whatever is needed
 }, 10, 2);
 ```
 
 ```php
-add_filter('woocommerce_paypal_payments_before_tracking_is_updated', static function(int $order_id, array $data){
+add_action('woocommerce_paypal_payments_before_tracking_is_updated', static function(int $order_id, array $data){
     ///do whatever is needed
 }, 10, 2);
 ```
@@ -268,13 +268,13 @@ add_filter('woocommerce_paypal_payments_before_tracking_is_updated', static func
 After:
 
 ```php
-add_filter('woocommerce_paypal_payments_after_tracking_is_added', static function(int $order_id, array $data){
+add_action('woocommerce_paypal_payments_after_tracking_is_added', static function(int $order_id, array $data){
     ///do whatever is needed
 }, 10, 2);
 ```
 
 ```php
-add_filter('woocommerce_paypal_payments_after_tracking_is_updated', static function(int $order_id, array $data){
+add_action('woocommerce_paypal_payments_after_tracking_is_updated', static function(int $order_id, array $data){
     ///do whatever is needed
 }, 10, 2);
 ```
