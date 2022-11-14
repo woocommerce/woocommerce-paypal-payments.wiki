@@ -278,3 +278,15 @@ add_action('woocommerce_paypal_payments_after_tracking_is_updated', static funct
     ///do whatever is needed
 }, 10, 2);
 ```
+
+### Disable PayPal Checkout Gateway migration layer (PPEC Helper)
+
+PayPal Payments [automatically takes over subscriptions](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-checkout-gateway-migration-layer) from the PayPal Checkout plugin.
+
+Add this filter to disable the subscription migration functionality:
+
+```php
+add_filter('woocommerce_paypal_payments_process_legacy_subscriptions', static function(){
+return false;
+});
+```
