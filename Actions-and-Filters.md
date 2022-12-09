@@ -146,9 +146,14 @@ add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__
 
 This basic validation will prevent the user from attempting the payment by throwing an error similar to WooCommerce when not all fields are filled (e.g. terms checkbox). 
 
-In PayPal Payments version 1.9.0 - 1.9.5, the feature is enabled by default and can be disabled with the filter below:
+In PayPal Payments version 1.9.0 - 1.9.5, the feature is enabled by default and can be disabled with this filter:
 ```php
 add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_false' );
+```
+
+In PayPal Payments version 2.0, an early server-side checkout validation has been implemented. The validation is triggered in a non-standard way and may cause issues on some sites. To disable the early checkout validation, use this filter:
+```php
+add_filter( 'woocommerce_paypal_payments_early_wc_checkout_validation_enabled', '__return_false' );
 ```
 
 ### Disable smart buttons on the single product page for specific products 
