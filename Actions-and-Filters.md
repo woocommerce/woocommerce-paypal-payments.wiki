@@ -199,12 +199,12 @@ PayPal Payments offers a Tracking integration to send shipment data to PayPal.
 These filters can add a new carrier and a new shipping status:
 ```php
 
-add_filter('ppcp_tracking_carriers', static function(array $carriers): array {
+add_filter('woocommerce_paypal_payments_tracking_carriers', static function(array $carriers): array {
     $carriers['DE']['items']['custom'] = 'Custom';
     return $carriers;
 });
 
-add_filter('ppcp_tracking_statuses', static function(array $statuses): array {
+add_filter('woocommerce_paypal_payments_tracking_statuses', static function(array $statuses): array {
     $statuses['custom'] = 'Custom';
     return $statuses;
 });
