@@ -9,7 +9,7 @@ A few key concepts are purposely over-simplified:
 * PayPal Payments implements modularity together with the "registry pattern": all modules share a single "container" where objects are stored by key, and can be retrieved by key. Each "module" does two things: first "register" services (objects) in the Container, then uses those services to do things in WordPress hooks. 
 * And you'll see there how each "module" there, like for example the [Button module](https://github.com/woocommerce/woocommerce-paypal-payments/blob/trunk/modules/ppcp-button/src/ButtonModule.php) has 2 methods: `setup()` where services get registered, and `run()` where services are retrieved and used to be attached to hooks.
 * With these concepts, we now understand that we have multiple paths for plugin customization
-* We can add new modules
+* We can [add new modules](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Actions-and-Filters#adding-modules-and-accessing-the-plugin-container)
 * We can modify or remove existing modules
 
 
