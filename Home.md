@@ -5,10 +5,14 @@
 
 [Testing Setup](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-Setup)
 
-### Plugin Repository
+### Plugin repository
 [Maintenance](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Maintenance)
 
 [Releases](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Releases)
 
 ### Help
 [Common errors](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Common-errors)
+
+[Plugin documentation](https://woocommerce.com/document/woocommerce-paypal-payments/)
+
+[Get help from plugin support](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help)
