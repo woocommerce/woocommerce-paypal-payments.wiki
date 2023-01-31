@@ -36,4 +36,23 @@ When this error occurs only sporadically, the most likely solution is to use a m
 # The payee does not have a PayPal account.
 This error can occur either when the API credentials are invalid, or the merchant’s PayPal account is not verified.
 
-In some cases, it can be enough to disconnect and reconnect using the [onboarding wizard](https://woocommerce.com/document/woocommerce-paypal-payments/#connect-paypal-account). Other times, the merchant may need to reach out to the [PayPal Merchant Support](https://www.paypal.com/smarthelp/contact-us/) to clarify the account verification status before payments can be received.
+In some cases, disconnecting and reconnecting the account using the [onboarding wizard](https://woocommerce.com/document/woocommerce-paypal-payments/#connect-paypal-account) may be sufficient to resolve the error. Other times, the merchant may need to reach out to the [PayPal Merchant Support](https://www.paypal.com/smarthelp/contact-us/) to clarify the account verification status before payments can be received.
+
+# DUPLICATE_INVOICE_ID
+The error `DUPLICATE_INVOICE_ID` error is a security feature from PayPal to prevent accidental double payments.
+
+PayPal Payments automatically sets an "invoice prefix" and then sends the WooCommerce order numbers in the pattern "invoice prefix + ordernumber" to PayPal.
+When the prefix is set to `cfbdg-` and the order number is `123`, PayPal Payments sends the invoice ID `cfbdg-123` to PayPal.
+
+Under certain circumstances, PayPal Payments may send an invoice ID that already exists at PayPal and the transaction would fail.
+This can happen, for example, when an older backup from the website is restored, as the most recent WooCommerce orders may not exist anymore after the restore. As soon as WooCommerce attempts to create a new order with the number `123` and the same invoice prefix, PayPal would throw this error to prevent accidental double payments because there is already a payment at PayPal with the same invoice ID.
+
+This feature can be disabled at PayPal, though the recommendation is to keep it enabled. Please ensure that every site using PayPal Payments with your account has a unique invoice prefix.
+
+But to disable this feature at PayPal, follow these steps:
+
+1. Log in to your Business PayPal account (https://www.paypal.com/businessmanage/preferences/payments)
+2. Go to the Payments Preferences section
+3. Under the "Block accidental payments:" section, select the option "No, allow multiple payments per invoice ID"
+
+With this feature disabled, PayPal no longer throws an error when an invoice number that already exists in the system is submitted.
