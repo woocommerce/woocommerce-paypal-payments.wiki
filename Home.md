@@ -11,6 +11,8 @@
 [Releases](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Releases)
 
 ### Help
+[Advanced Troubleshooting](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Advanced-Troubleshooting)
+
 [Common errors](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Common-errors)
 
 [Plugin documentation](https://woocommerce.com/document/woocommerce-paypal-payments/)
