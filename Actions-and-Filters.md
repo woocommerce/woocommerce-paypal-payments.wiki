@@ -63,7 +63,7 @@ Depending on the theme, this may need custom CSS to add a margin to the `#ppc-bu
 [This page](https://premmerce.com/woocommerce-hooks-guide/) lists all available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
 
 ### Add advanced credit and debit card (ACDC) countries
-PayPal Payments enables the PayPal Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
+PayPal Payments enables the Advanced Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
 
 The filters below extend the supported country and currency list from within the plugin. Whether or not the PayPal account is operating from an supported or unsupported region, PayPal must first approve [the application for advanced card payments](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-card-processing-acdc).
 
@@ -190,7 +190,7 @@ add_filter( 'woocommerce_gateway_icon', 'woocommerce_paypal_payments_gateway_ico
 ```
 The `ppcp-pay-upon-invoice-gateway` is only relevant for merchants from Germany.
 
-The PayPal Card Processing feature already provides a selection of default credit card icons depending on the eligibility.
+The Advanced Card Processing feature already provides a selection of default credit card icons depending on the eligibility.
 
 
 ### Add custom Tracking Carrier/Status
