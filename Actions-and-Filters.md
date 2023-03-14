@@ -299,3 +299,9 @@ add_filter('woocommerce_paypal_payments_process_legacy_subscriptions', static fu
 return false;
 });
 ```
+### Disable item breakdown being sent to PayPal
+
+By default, PayPal Payments sends the items breakdown to PayPal so the purchased items can be seen in the PayPal order. Enbabling this filter will turn off the functionality and leave the PayPal order with no items.
+```php
+add_filter( 'ppcp_ditch_items_breakdown', '__return_true' );
+```
