@@ -305,3 +305,16 @@ By default, PayPal Payments sends the items breakdown to PayPal so the purchased
 ```php
 add_filter( 'ppcp_ditch_items_breakdown', '__return_true' );
 ```
+
+### Disable PayPal fee & payout display in WooCommerce order
+
+By default, PayPal Payments displays the PayPal fees and PayPal payout amounts in the WooCommerce order:
+
+![image](https://user-images.githubusercontent.com/70433191/225009249-771bdcb7-5771-4e42-8b90-286b5a92648f.png) 
+
+
+Use this filter to turn off the fee & payout display:
+```php
+add_filter( 'woocommerce_paypal_payments_show_fees_on_order_admin_page', '__return_false' );
+```
+![image](https://user-images.githubusercontent.com/70433191/225009274-73519ea8-1f93-4be0-bbdc-9fd8aa6a4e19.png)
