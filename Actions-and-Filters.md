@@ -1,10 +1,13 @@
-### Adding modules and accessing the plugin container
-To access the container from the outside, add your module using a filter provided below. 
+### Adding Modules and Accessing the Plugin Container
 
-Inside your module, you will be able to access and extend or modify the container. 
-This is a simplified example:
+To interact with the plugin container from an external source, you can utilize the filter provided below to add your custom module. 
 
-//composer.json
+By doing so, you will be able to access the container and extend or modify its services from within your module. 
+
+Here is a simplified example demonstrating this process:
+
+**Step 1**: Configure your `composer.json` file:
+
 ```json
 {
   "name": "vendor_name/test-plugin",
@@ -15,7 +18,8 @@ This is a simplified example:
   }
 }
 ```
-//your-plugin.php
+
+**Step 2**: Create your custom module in the `your-plugin.php` file:
 ```php
 $module = new class implements Dhii\Modular\Module\ModuleInterface{
 	public function setup(): ServiceProviderInterface
@@ -41,7 +45,11 @@ add_filter('woocommerce_paypal_payments_modules', function($modules) use ($modul
 	return $modules;
 });
 ```
-See https://github.com/container-interop/service-provider and  https://github.com/Dhii/module-interface for more details.
+
+For more information on how to work with service providers and modules, refer to the following resources:
+
+* [Container-Interop Service Provider](https://github.com/container-interop/service-provider)
+* [Dhii Module Interface](https://github.com/Dhii/module-interface)
 
 ### Change button placement via render hooks
 The default smart button placement can be modified with these available render hooks:
@@ -60,7 +68,7 @@ add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function(
 ```
 Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.
 
-[This page](https://premmerce.com/woocommerce-hooks-guide/) lists all available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
+[This page](https://premmerce.com/woocommerce-hooks-guide/) has a comprehensive list of available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
 
 ### Add advanced credit and debit card (ACDC) countries
 PayPal Payments enables the Advanced Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
@@ -116,7 +124,7 @@ Filters the order creation request body data.
 
 **Parameters**
 
-**$data**. (array) The order creation request body data.
+**$data** (array) The order creation request body data.
 
 **More Information**
 
@@ -137,24 +145,73 @@ Result:
 <img width="714" alt="Screen Shot 2022-03-16 at 15 58 19" src="https://user-images.githubusercontent.com/11319597/158586603-678e148b-938e-4fa6-981d-4aad8e2dbdb1.png">
 
 
-### Basic Checkout form field validation before creating the PayPal order
-PayPal Payments [version 1.9.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/1.9.0) added a basic form field validation to improve the behavior outlined in [#513](https://github.com/woocommerce/woocommerce-paypal-payments/issues/513).
-Update 2.0 disabled the basic validation by default in favor of a different validation behavior. Use this filter to enable the basic validation if the regular validation does not catch all custom fields:
+### Modify the order patching request body data
+
+Keep in mind that after the order is created, it may later be patched with new details, and the patch process may override the changes made during the order creation. 
+
+To modify the patch data as well, use the `ppcp_patch_order_request_body_data` filter described below.
+
+`apply_filters( 'ppcp_patch_order_request_body_data', array $patches_array )`
+
+Filters the order patching request body data (the final prices, items).
+
+**Parameters**
+
+**$patches_array** (array) The order patching request body data.
+
+**More Information**
+
+The filter can be used to modify the order patching request body data, ensuring that e.g. any changes made during the order creation process remain intact.
+
+**Example**
+
+The filter is used to add a "Lifetime Access" line item with no price and add "Lifetime VIP - " before the buyer's (shipping) name.
+
 ```php
-add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_true' );
+function customize_paypal_order( $patches_array ) {
+    // Add "Lifetime VIP -" before the buyer shipping address name 
+    if ( isset( $patches_array[0]['value']['shipping'] ) ) {
+        $original_full_name = $patches_array[0]['value']['shipping']['name']['full_name'];
+        $patches_array[0]['value']['shipping']['name']['full_name'] = "Lifetime VIP - " . $original_full_name;
+    }
+
+    // Add a new line item "Lifetime Access" with no price
+    $lifetime_access_item = array(
+        'name'        => 'Lifetime Access',
+        'quantity'    => '1',
+        'unit_amount' => array(
+            'currency_code' => 'USD',
+            'value'         => '0.00',
+        ),
+    );
+
+    // Add the new line item to the items array
+    if ( isset( $patches_array[0]['value']['items'] ) ) {
+        $patches_array[0]['value']['items'][] = $lifetime_access_item;
+    } else {
+        $patches_array[0]['value']['items'] = array( $lifetime_access_item );
+    }
+
+    return $patches_array;
+}
+add_filter( 'ppcp_patch_order_request_body_data', 'customize_paypal_order', 10 );
 ```
 
-This basic validation will prevent the user from attempting the payment by throwing an error similar to WooCommerce when not all fields are filled (e.g. terms checkbox). 
 
-In PayPal Payments version 1.9.0 - 1.9.5, the feature is enabled by default and can be disabled with this filter:
-```php
-add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_false' );
-```
+### Checkout form field validation before creating the PayPal order
 
-In PayPal Payments version 2.0, an early server-side checkout validation has been implemented. The validation is triggered in a non-standard way and may cause issues on some sites. To disable the early checkout validation, use this filter:
+PayPal Payments version 2.0 introduced an early server-side checkout validation when clicking a smart button on the Checkout page. This validation is triggered in a non-standard way and might cause issues on some sites. To disable early checkout validation, use this filter:
+
 ```php
 add_filter( 'woocommerce_paypal_payments_early_wc_checkout_validation_enabled', '__return_false' );
 ```
+If you are encountering potential compatibility problems with the early wc validation, you may want to try the basic validation instead:
+
+```php
+add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_true' );
+```
+This basic validation prevents users from attempting the payment by displaying an error when not all fields are filled (e.g., terms checkbox). This check happens in the user's browser and does not validate the data on the server.
+In any case, after the buyer confirms the payment in the PayPal popup window, it is only captured after WooCommerce successfully completes its own validation after the popup window closes.
 
 ### Disable smart buttons on the single product page for specific products 
 
@@ -318,3 +375,35 @@ Use this filter to turn off the fee & payout display:
 add_filter( 'woocommerce_paypal_payments_show_fees_on_order_admin_page', '__return_false' );
 ```
 ![image](https://user-images.githubusercontent.com/70433191/225009274-73519ea8-1f93-4be0-bbdc-9fd8aa6a4e19.png)
+
+### Programmatically capture, void, or refund a PayPal order
+
+Using the provided functions, you can programmatically perform capture, void, or refund actions on PayPal orders. Please note that performing these actions will not immediately change the state of the WooCommerce order. However, the respective order may be updated by a webhook after a short time.
+
+Here's an example of how to use these functions:
+
+```php
+use function WooCommerce\PayPalCommerce\Api\ppcp_capture_order;
+use function WooCommerce\PayPalCommerce\Api\ppcp_void_order;
+use function WooCommerce\PayPalCommerce\Api\ppcp_refund_order;
+
+add_action('init', function () {
+
+    // Capture the order.
+    $capture_order_number = 456;
+    $capture_order = wc_get_order($capture_order_number);
+    ppcp_capture_order($capture_order);
+
+    // Void the order.
+    $void_order_number = 123;
+    $void_order = wc_get_order($void_order_number);
+    ppcp_void_order($void_order);
+
+    // Refund the order with the specified amount.
+    $refund_order_number = 789;
+    $refund_order = wc_get_order($refund_order_number);
+    $total_amount = $refund_order->get_total(); // In this case, get the total amount for the refund order.
+    $refund_amount = $total_amount;
+    ppcp_refund_order($refund_order, $refund_amount);
+});
+```
