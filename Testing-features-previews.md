@@ -5,7 +5,7 @@ Feature previews allow you to you test this new functionality and provide early 
 
 The upcoming update 2.1.0 will include two feature previews:
 * **WooCommerce Blocks Express Cart/Checkout buttons**
-* **PayPal Subscriptions wit automatic payments without requiring Reference Transactions**
+* **PayPal Subscriptions with automatic payments; without requiring Reference Transactions**
 
 ## How to test WooCommerce Blocks with PayPal Payments
 
