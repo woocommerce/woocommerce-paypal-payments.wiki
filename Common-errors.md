@@ -1,7 +1,7 @@
 These errors have been reported over time and may have occurred for different users for various reasons.
 The error message may be the same for two different users, but the cause of it can be quite different. The cause often cannot be determined by the error alone. 
 
-Please [get in touch with the support team](https://woocommerce.com/wp-admin/post.php?post=8738362&action=edit#get-help) when it is not clear how the error you experience could be resolved.
+Please [get in touch with the support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) when it is not clear how the error you experience could be resolved.
 
 # Something went wrong. Please try again or choose another payment source.
 This generic error can be caused by various factors, including but not limited to:
@@ -16,22 +16,25 @@ These kinds of errors may be caused by a compatibility issue with a third-party 
 Usually, following [advanced troubleshooting steps](https://woocommerce.com/document/woocommerce-paypal-payments/#advanced-troubleshooting) helps to isolate the cause of the problem.
 
 # Could not retrieve order.
-This error usually occurs when the [smart button replacement](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-checkout-page) on the Checkout page fails, and a buyer attempts a payment by clicking the regular “Place order” button. 
+This error typically arises when the [smart button replacement](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-checkout-page) on  on the Checkout page malfunctions, causing the buyer to use the regular "Place order" button. PayPal Payments relies on the PayPal smart buttons for processing, so a failed order is created when the "Place order" button is used.
 
-When the “Place order” button is visible and clicked (not counting [express checkouts](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-non-checkout-pages)), this error occurs, and a failed order is created.
-PayPal Payments requires the PayPal smart buttons to process payments.
+To troubleshoot this issue, follow these steps:
 
-This behavior could be caused by different factors, either on your site, or the buyer’s device/browser.
-The first factor to understand is if this behavior can be reproduced consistently on your Checkout page. If yes, there may be a JavaScript error in the browser console (F12) preventing the JavaScript from being executed.
-When the PayPal smart buttons are loading for you, the problem may have been on the user side.
+1. Check if you can see the PayPal smart buttons on your Checkout page.
+*  If yes, check if the error consistently occurs when clicking the PayPal button
+*  If you see the "Place order" button, there might be an error on your site causing the problem.
 
-Potential causes for this error include, but are not limited to: 
-* JavaScript errors on the Checkout page
-* plugin/theme conflicts, e.g.caching or security plugins
-* unsupported browser (e.g. old mobile Safari versions or IE11)
-* disabled JavaScript in the browser (PayPal requires JavaScript to work)
+2. Identify potential causes, which may include:
+*  JavaScript console errors on the Checkout page
+*  Plugin/theme conflicts, such as caching or security plugins
+*  Unsupported browser (e.g., outdated mobile Safari versions or IE11)
+*  Disabled JavaScript in the browser (PayPal requires JavaScript to function)
 
-When this error occurs only sporadically, the most likely solution is to use a modern browser for the payment, like Chrome or Firefox.
+If the error occurs sporadically, try using a modern browser like Chrome or Firefox.
+
+By following these steps, you can better understand the cause of the issue and implement a suitable solution.
+
+Please [get in touch with the support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) if you are unable to identify the problem.
 
 # The payee does not have a PayPal account.
 This error can occur either when the API credentials are invalid, or the merchant’s PayPal account is not verified.
