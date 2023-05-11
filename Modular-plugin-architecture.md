@@ -68,7 +68,7 @@ class MyButtonModule implements ModuleInterface
 {
 	public function setup(): ServiceProviderInterface {
 		return new ServiceProvider([], [
-			'button.smart-button' =function () {
+			'button.smart-button' => function () {
 				return new DisabledSmartButton();
 			}
 		]);
