@@ -110,14 +110,7 @@ The **Pay Later** button must be enabled separately for the new locations:
  	* Final payment confirmation on the Checkout page for payments from Block pages can be optionally disabled 
   <a href="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/193a1dd7-e57b-4b83-ae80-299a3ee98fa0" target="_blank">    <img src="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/193a1dd7-e57b-4b83-ae80-299a3ee98fa0" alt="Final payment confirmation setting" width="900"/>
   </a>﻿
-
  	* If the final payment confirmation on the Checkout page for payments from Block pages is disabled, shipping options are synchronized with PayPal
-
-
-
-[![PayPal shipping callback](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/0ebc0348-46cc-4439-92b2-5f1fdffb8f13)](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/8b80afab-ee32-4af0-87eb-9c40fd7e7986 "PayPal shipping callback")
-
-
 * Express payments from single product page, (shortcode) Cart & Mini Cart **always** require final payment confirmation on the Checkout page
 * Subscriptions are **not yet** supported
 
@@ -133,8 +126,8 @@ A regular PayPal gateway with the PayPal smart buttons will be available in a fu
 
 The `Require final confirmation on checkout` setting can be disabled to skip steps **5** and **6**.
 In that case, the available shipping options will be synchronized to the PayPal popup window, depending on which shipping address the buyer selects from their PayPal account. This process of synchronizing the shipping can result in longer loading times than usual, depending on the performance of the web server. The payment will be finalized in the PayPal popup and upon completion, the buyer is immediately redirected to the `order-received` page.
-[PayPal_shipping_callback.mp4](:/d44a6bc5cc3b454b8cb0534ecedfb480)
 
+[![PayPal shipping callback](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/0ebc0348-46cc-4439-92b2-5f1fdffb8f13)](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/8b80afab-ee32-4af0-87eb-9c40fd7e7986 "PayPal shipping callback")
 
 For the best possible compatibility and a reliable payment experience the `Require final confirmation on checkout` setting is recommended to remain enabled. Disabling this feature may offer a simplified payment process e.g. when your store only sells virtual products without shipping. But in such cases, the [Billing Address retrieval](https://woocommerce.com/document/woocommerce-paypal-payments/#retrieve-buyer-billing-shipping-address) may be required for express payments to be successful.
 
