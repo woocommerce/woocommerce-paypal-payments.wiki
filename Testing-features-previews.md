@@ -125,8 +125,6 @@ A regular PayPal gateway with the PayPal smart buttons will be available in a fu
 The `Require final confirmation on checkout` setting can be disabled to skip steps **5** and **6**.
 In that case, the available shipping options will be synchronized to the PayPal popup window, depending on which shipping address the buyer selects from their PayPal account. This process of synchronizing the shipping can result in longer loading times than usual, depending on the performance of the web server. The payment will be finalized in the PayPal popup and upon completion, the buyer is immediately redirected to the `order-received` page.
 
-[![PayPal shipping callback](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/0ebc0348-46cc-4439-92b2-5f1fdffb8f13)](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/8b80afab-ee32-4af0-87eb-9c40fd7e7986 "PayPal shipping callback")
-
 For the best possible compatibility and a reliable payment experience the `Require final confirmation on checkout` setting is recommended to remain enabled. Disabling this feature may offer a simplified payment process e.g. when your store only sells virtual products without shipping. But in such cases, the [Billing Address retrieval](https://woocommerce.com/document/woocommerce-paypal-payments/#retrieve-buyer-billing-shipping-address) may be required for express payments to be successful.
 
 ### Blocks FAQ
@@ -141,7 +139,15 @@ Yes. While there is no regular PayPal payment gateway on the Block Checkout page
 
 #### **What does the `Require final confirmation on checkout` setting do?**
 
-This setting decides if your buyers are required to confirm the payment from the Block Cart & Block Express Checkout on the Checkout page. This feature is recommended to remain enabled for the best possible compatibility. When this setting is disabled, the final confirmation on the Checkout page will be skipped, so that the payment process is completed within the PayPal popup window. If your store provides shipping options, these will be synchronized with PayPal to calculate the correct totals before confirming the payment.
+This setting decides if your buyers must confirm the payment from the Block Cart & Block Express Checkout on the Checkout page. This feature is recommended to remain enabled for the best possible compatibility. 
+
+If the `Require final confirmation on checkout` setting is disabled: 
+
+* The final confirmation on the Checkout page will be skipped to complete the payment process within the PayPal popup window. 
+* The [Billing Address retrieval](https://woocommerce.com/document/woocommerce-paypal-payments/#retrieve-buyer-billing-shipping-address) must be enabled for your PayPal merchant account to populate the required billing fields successfully.
+* If your store provides shipping options, these will be synchronized with PayPal to calculate the correct totals before confirming the payment, as seen below:
+
+[![PayPal shipping callback](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/0ebc0348-46cc-4439-92b2-5f1fdffb8f13)](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/8b80afab-ee32-4af0-87eb-9c40fd7e7986 "PayPal shipping callback")
 
 #### **What other Blocks-related functionality can be expected?**
 
