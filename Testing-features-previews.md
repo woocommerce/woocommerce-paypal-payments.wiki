@@ -67,7 +67,7 @@ Currently, the Blocks features are opt-in and can be enabled through a code snip
 
 #### Enable Block Button locations
 
-To enable the **PayPal** and **Venmo** buttons on Block Cart/Checkout locations:
+Once the Express Block features are enabled, the buttons must be set for the new location to enable the **PayPal** and **Venmo** buttons on Block Cart/Express Checkout locations:
 * Navigate to the **Standard Payments** tab in the plugin settings
 * Select the `Block Cart` and `Block Express Checkout` options in the **Smart Button Locations** setting:
   <a href="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/036ddc6b-36c0-4249-b58e-d0b4510e9a39" target="_blank">
@@ -161,13 +161,11 @@ Recurring revenue provides a steady income stream. Traditionally, automatic PayP
 * [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.0.5-rc1** or higher 
 
 #### Enabling PayPal Subscriptions Features
-The PayPal Subscriptions integration is currently an opt-in feature and must be enabled with either a small plugin or a code snippet.
+The PayPal Subscriptions integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
+* **Option 1**: Add `define( 'PPCP_FLAG_SUBSCRIPTION', true );` to the `functions.php` file of the active (child) theme
 
-You can install and activate this plugin to enable the PayPal Subscriptions features in PayPal Payments version **2.0.5-rc1** or higher: [**Download the plugin to enable PayPal Subscriptions features**](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
-
-Alternatively, you can add this constant definition to the functions.php file of the active (child) theme to enable the PayPal Subscriptions features:
-
-`define( 'PPCP_FLAG_SUBSCRIPTION', true );`
+* **Option 2**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
+[![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cee37937-99a2-48f2-9ab7-5d9441f95822)](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
 
 #### Enabling PayPal Subscriptions Mode
 
@@ -235,7 +233,7 @@ The buyer experience for PayPal Subscriptions closely mirrors the process of mak
 
 Vaulting is a feature offered by PayPal that allows merchants to securely store customers' payment information for future transactions. This feature is useful for subscription-based services as it allows for automatic recurring payments on a flexible billing schedule. Note that using this feature requires advanced permissions from PayPal. You can learn more about Vaulting [here](https://woocommerce.com/document/woocommerce-paypal-payments/#vaulting-saving-a-payment-method).
 
-**Please note:** The Vaulting feature previosuly was shared between the PayPal and Advanced Card Processing gateways. In this feature preview, the Vaulting feature for the PayPal and Advanced Card Processing gateways have been separated. This means Vaulting could be enabled for Advanced Card Processing while it is disabled for PayPal.
+**Please note:** The Vaulting feature previosuly was shared between the PayPal and Advanced Card Processing gateways. While this opt-in feature preview is enabled, the Vaulting feature for the PayPal and Advanced Card Processing gateways are separated. This means Vaulting could be enabled for Advanced Card Processing while it is disabled for PayPal.
 
 #### **What are "PayPal Subscriptions"?**
 
