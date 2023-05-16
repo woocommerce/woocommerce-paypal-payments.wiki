@@ -55,16 +55,20 @@ Based on your shop configuration and preferences, you might consider enabling:
 * [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.0.5-rc1** or higher 
 
 #### Enabling Express Block features: 
-Currently, the Blocks features are opt-in and can be enabled either through a code snippet or a small plugin.
-You can install and activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher: [**Download the plugin to enable the Blocks features**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97)
-
-Alternatively, add either this filter: 
+Currently, the Blocks features are opt-in and can be enabled through a code snippet or a small plugin.
+You can either add this filter **or** environment variable to the `functions.php` file of the active (child) theme:
 
 `add_filter( 'woocommerce_paypal_payments_blocks_enabled', '__return_true' );`
 
-or this environment variable to the functions.php file of the active (child) theme:
+**OR**
 
 `putenv( 'PCP_BLOCKS_ENABLED=1' );`
+
+**OR**
+
+Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
+[![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/e8d2b47e-5e08-4fc3-91e5-d8a09b195ab6)](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97)
+
 
 
 #### Enable Block Button locations
