@@ -1,7 +1,7 @@
 # What is the purpose of feature previews?
 The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
 
-The upcoming **2.1.0**  update (scheduled for June) introduces two new features:
+The upcoming **2.1.0**  update (scheduled for June/July) introduces two new features:
 * **Express Cart/Checkout buttons for WooCommerce Blocks**
 * **PayPal Subscriptions enabling automatic payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval), (also known as [Reference Transactions](https://woocommerce.com/document/paypal-reference-transactions/))**
 
@@ -168,9 +168,12 @@ Recurring revenue provides a steady income stream. Traditionally, automatic PayP
 
 #### Enabling PayPal Subscriptions Features
 The PayPal Subscriptions integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
-* **Option 1**: Add `define( 'PPCP_FLAG_SUBSCRIPTION', true );` to the `functions.php` file of the active (child) theme
 
-* **Option 2**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
+* **Option 1**: Add `add_filter( 'ppcp_flag_subscriptions_api', '__return_true' );` to the `functions.php` file of the active (child) theme
+
+* **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `functions.php` file of the active (child) theme
+
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cee37937-99a2-48f2-9ab7-5d9441f95822)](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
 
 #### Enabling PayPal Subscriptions Mode
