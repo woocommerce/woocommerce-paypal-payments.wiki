@@ -58,9 +58,10 @@ Based on your shop configuration and preferences, you might consider enabling:
 Currently, the Blocks features are opt-in and can be enabled through a code snippet or a small plugin.
 * **Option 1**: Add `add_filter( 'woocommerce_paypal_payments_blocks_enabled', '__return_true' );` to the `functions.php` file of the active (child) theme
 
-* **Option 2**: Add `putenv( 'PCP_BLOCKS_ENABLED=1' );` to the `functions.php` file of the active (child) theme
+* **Option 2**: Add `putenv( 'PCP_BLOCKS_ENABLED=1' );` to the `wp-config.php` file
 
-* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher:
+
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/e8d2b47e-5e08-4fc3-91e5-d8a09b195ab6)](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97)
 
 
@@ -171,9 +172,10 @@ The PayPal Subscriptions integration is currently an opt-in feature and can be e
 
 * **Option 1**: Add `add_filter( 'ppcp_flag_subscriptions_api', '__return_true' );` to the `functions.php` file of the active (child) theme
 
-* **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `functions.php` file of the active (child) theme
+* **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `wp-config.php` file
 
-* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the Blocks features in PayPal Payments version **2.0.5-rc1** or higher. 
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97) activate this plugin to enable the PayPal Subscriptions feature in PayPal Payments version **2.0.5-rc1** or higher:
+
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cee37937-99a2-48f2-9ab7-5d9441f95822)](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
 
 #### Enabling PayPal Subscriptions Mode
