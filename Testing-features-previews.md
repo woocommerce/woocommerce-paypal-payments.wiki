@@ -111,7 +111,13 @@ The **Pay Later** button must be enabled separately for the new locations:
   </a>﻿
  	* If the final payment confirmation on the Checkout page for payments from Block pages is disabled, shipping options are synchronized with PayPal
 * Express payments from single product page, (shortcode) Cart & Mini Cart **always** require final payment confirmation on the Checkout page
+
+### Unsupported Functionalities (as of now)
+* PayPal Block Checkout gateway with smart buttons (will come later)
+* Vaulting is **not yet** supported
 * Subscriptions are **not yet** supported
+* Alternative Payment Methods (incl. OXXO & Pay upon Invoice)
+* Advanced Card Processing
 
 ### Express Block buyer experience
 The buyer experience on the Block Cart page and Block Express Checkout section closely mirrors the process of making [regular payments](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-non-checkout-pages) from non-Checkout pages. The main differences are the new button location at the top of the Block Checkout page and an option to disable the final payment confirmation on the Checkout page for payments from the Block pages.
@@ -170,7 +176,7 @@ Recurring revenue provides a steady income stream. Traditionally, automatic PayP
 #### Enabling PayPal Subscriptions Features
 The PayPal Subscriptions integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
 
-* **Option 1**: Add `add_filter( 'ppcp_flag_subscriptions_api', '__return_true' );` to the `functions.php` file of the active (child) theme
+* **Option 1**: Add `add_filter( 'ppcp_flag_subscriptions_api', '__return_true' );` to the `functions.php` file of the active (child) theme 
 
 * **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `wp-config.php` file
 
