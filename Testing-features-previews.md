@@ -180,9 +180,10 @@ The PayPal Subscriptions integration is currently an opt-in feature and can be e
 
 * **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `wp-config.php` file
 
-* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97). Activate this plugin to enable the PayPal Subscriptions feature in PayPal Payments version **2.0.5-rc1** or higher:
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn). Activate this plugin to enable the PayPal Subscriptions feature in PayPal Payments version **2.0.5-rc1** or higher:
 
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cee37937-99a2-48f2-9ab7-5d9441f95822)](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
+
 
 #### Enabling PayPal Subscriptions Mode
 
