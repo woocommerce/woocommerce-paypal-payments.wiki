@@ -1,14 +1,14 @@
 # What is the purpose of feature previews?
 The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
 
-The upcoming **2.1.0**  update (scheduled for June/July) introduces two new features:
+The upcoming **[2.1.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/2.1.0-rc1)** update introduces two new feature previews for testing:
 * **Express Cart/Checkout buttons for WooCommerce Blocks**
 * **PayPal Subscriptions enabling automatic payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval), (also known as [Reference Transactions](https://woocommerce.com/document/paypal-reference-transactions/))**
 
-The 2.0.6 update includes these features as optional previews, allowing you to test new features and provide early feedback before they are available to everyone by default.
+These features must be manually enabled before they can be used. Enabling these features allows you to test them and provide early feedback before they are available to everyone by default in a future update.
 
-**Disclaimer: The feature previews are not yet fully developed/tested and may have bugs or issues and will be improved based on user feedback.
-Please test these features in a separate staging environment to ensure everything works according to your expectations before considering to deploy these features in a production environment. We advise you to proceed with caution and closely monitor the plugin activity when using the feature previews in a production environment.**
+**Disclaimer: The feature previews are not yet fully developed/tested and may have bugs or issues. They will be improved based on the feature roadmap and user feedback.
+Please try out these features in a separate staging environment to ensure everything works according to your expectations before considering to deploy them in a production environment. We advise you to proceed with caution and closely monitor the plugin activity when using the feature previews in a production environment.**
 
 Please follow the instructions below to test these features, and if you encounter any potential issues or questions while testing, please [contact the support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
 
@@ -52,7 +52,7 @@ Based on your shop configuration and preferences, you might consider enabling:
 #### Site Requirements: 
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/) plugin version **7.5.1** or higher
 * [WooCommerce Blocks feature plugin](https://wordpress.org/plugins/woo-gutenberg-products-block/)  version **9.8.2** or higher (**this plugin must be active, regardles of the Blocks version in WC core**)
-* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.0.6-rc1** or higher 
+* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.1.0-rc1** or higher 
 
 #### Enabling Express Block features: 
 Currently, the Blocks features are opt-in and can be enabled through a code snippet or a small plugin.
@@ -60,7 +60,7 @@ Currently, the Blocks features are opt-in and can be enabled through a code snip
 
 * **Option 2**: Add `putenv( 'PCP_BLOCKS_ENABLED=1' );` to the `wp-config.php` file
 
-* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97). Activate this plugin to enable the Blocks features in PayPal Payments version **2.0.6-rc1** or higher:
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97). Activate this plugin to enable the Blocks features in PayPal Payments version **2.1.0-rc1** or higher:
 
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/e8d2b47e-5e08-4fc3-91e5-d8a09b195ab6)](https://drive.google.com/uc?export=download&id=1hEYbD_HE4Z6ACPijJGirm11RCjP30_97)
 
@@ -171,7 +171,7 @@ Recurring revenue provides a steady income stream. Traditionally, automatic PayP
 #### Site requirements: 
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/) plugin in any recent version
 * [WooCommerce Subscriptions](https://woocommerce.com/products/woocommerce-subscriptions/) plugin in any recent version
-* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.0.6-rc1** or higher 
+* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.1.0-rc1** or higher 
 
 #### Enabling PayPal Subscriptions Features
 The PayPal Subscriptions integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
@@ -180,7 +180,7 @@ The PayPal Subscriptions integration is currently an opt-in feature and can be e
 
 * **Option 2**: Add `putenv( 'PPCP_FLAG_SUBSCRIPTIONS_API=1' );` to the `wp-config.php` file
 
-* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn). Activate this plugin to enable the PayPal Subscriptions feature in PayPal Payments version **2.0.6-rc1** or higher:
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn). Activate this plugin to enable the PayPal Subscriptions feature in PayPal Payments version **2.1.0-rc1** or higher:
 
 [![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cee37937-99a2-48f2-9ab7-5d9441f95822)](https://drive.google.com/uc?export=download&id=1hPaIWiCUhPbkvF6pRtuyejQywFmb3Zjn)
 
