@@ -1,7 +1,7 @@
 # What is the purpose of feature previews?
 The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
 
-The upcoming **[2.1.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/2.1.0-rc1)** update introduces two new feature previews for testing:
+The **[2.1.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/2.1.0)** update introduces two new feature previews for testing:
 * **Express Cart/Checkout buttons for WooCommerce Blocks**
 * **PayPal Subscriptions enabling automatic payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval), (also known as [Reference Transactions](https://woocommerce.com/document/paypal-reference-transactions/))**
 
