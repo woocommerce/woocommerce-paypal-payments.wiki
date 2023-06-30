@@ -16,25 +16,31 @@ These kinds of errors may be caused by a compatibility issue with a third-party 
 Usually, following [advanced troubleshooting steps](https://woocommerce.com/document/woocommerce-paypal-payments/#advanced-troubleshooting) helps to isolate the cause of the problem.
 
 # Could not retrieve order.
-This error typically arises when the [smart button replacement](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-checkout-page) on  on the Checkout page malfunctions, causing the buyer to use the regular "Place order" button. PayPal Payments relies on the PayPal smart buttons for processing, so a failed order is created when the "Place order" button is used.
 
-To troubleshoot this issue, follow these steps:
+The error message `Could not retrieve order` may manifest due to various reasons. However, a common cause is a malfunction of the [smart button replacement on the Checkout page](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-checkout-page), which can inadvertently lead the buyer to use the traditional "Place order" button. This issue arises because PayPal Payments is designed to process orders through the PayPal smart buttons, creating a failed order scenario if the regular "Place order" button is used instead.
 
-1. Check if you can see the PayPal smart buttons on your Checkout page.
-*  If yes, check if the error consistently occurs when clicking the PayPal button
-*  If you see the "Place order" button, there might be an error on your site causing the problem.
+When the PayPal buttons are enabled on a specific page, such as the Checkout page, the plugin loads the `button.js` file. This script is responsible for a range of tasks, including concealing the standard "Place order" button, displaying a loading spinner, and initiating the PayPal button script.
 
-2. Identify potential causes, which may include:
-*  JavaScript console errors on the Checkout page
-*  Plugin/theme conflicts, such as caching or security plugins
-*  Unsupported browser (e.g., outdated mobile Safari versions or IE11)
-*  Disabled JavaScript in the browser (PayPal requires JavaScript to function)
+Occasionally, the `button.js` might not be correctly enqueued due to various factors, such as [caching or minification](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-paypal-smart-buttons-not-loading) problems. Similarly, issues like passing invalid data to PayPal (like an [unsupported currency](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-which-currencies-are-supported)) can prevent the proper loading of the PayPal buttons. 
+If the "Place order" button is present on the PayPal gateway and a buyer clicks it, it triggers the `Could not retrieve order` error. Technically, the "Place order" button isn't designed to work under such conditions.
 
-If the error occurs sporadically, try using a modern browser like Chrome or Firefox.
+To troubleshoot and rectify this issue, follow these steps:
 
-By following these steps, you can better understand the cause of the issue and implement a suitable solution.
+* Verify if the PayPal smart buttons are visible on your Checkout page.
+* If they are, test if the error occurs consistently when clicking the PayPal button.
+* If the regular "Place order" button appears instead, there might be an error on your site causing this issue.
 
-Please [get in touch with the support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) if you are unable to identify the problem.
+Potential causes to investigate include:
+
+* JavaScript console errors present on the Checkout page.
+* Conflicts with other plugins or themes, particularly those involving caching, minification, or security plugins.
+* Utilization of an unsupported browser, such as outdated mobile Safari versions or IE11.
+* Disabled JavaScript in the browser (as PayPal requires JavaScript for operation).
+* For sporadic error occurrences, suggest to buyers the use of modern browsers like Chrome or Firefox.
+
+By following these steps, you should generally be able to figure out the cause of the error and deploy an appropriate solution.
+
+Should you still face difficulties in diagnosing the issue, please [contact our support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) for further assistance.
 
 # The payee does not have a PayPal account.
 This error can occur either when the API credentials are invalid, or the merchant’s PayPal account is not verified.
