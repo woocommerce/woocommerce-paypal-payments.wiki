@@ -13,7 +13,7 @@ This generic error can be caused by various factors, including but not limited t
 
 These kinds of errors may be caused by a compatibility issue with a third-party plugin, an invalid plugin configuration, or temporary service disruptions at PayPal.
 
-Usually, following [advanced troubleshooting steps](https://woocommerce.com/document/woocommerce-paypal-payments/#advanced-troubleshooting) helps to isolate the cause of the problem.
+Usually, following [advanced troubleshooting steps](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Advanced-Troubleshooting) helps to isolate the cause of the problem.
 
 # Could not retrieve order.
 
@@ -21,14 +21,21 @@ The error message `Could not retrieve order` may manifest due to various reasons
 
 When the PayPal buttons are enabled on a specific page, such as the Checkout page, the plugin loads the `button.js` file. This script is responsible for a range of tasks, including concealing the standard "Place order" button, displaying a loading spinner, and initiating the PayPal button script.
 
-Occasionally, the `button.js` might not be correctly enqueued due to various factors, such as [caching or minification](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-paypal-smart-buttons-not-loading) problems. Similarly, issues like passing invalid data to PayPal (like an [unsupported currency](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-which-currencies-are-supported)) can prevent the proper loading of the PayPal buttons. 
+Occasionally, the `button.js` might not be correctly enqueued due to various factors, such as [caching or minification conflicts](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-paypal-smart-buttons-not-loading). The button.js should not be cached, minified, or delivered via CDN to avoid such problems. Similarly, issues like passing invalid data to PayPal (like an [unsupported currency](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-which-currencies-are-supported)) can prevent the proper loading of the PayPal buttons. 
 If the "Place order" button is present on the PayPal gateway and a buyer clicks it, it triggers the `Could not retrieve order` error. Technically, the "Place order" button isn't designed to work under such conditions.
 
 To troubleshoot and rectify this issue, follow these steps:
 
-* Verify if the PayPal smart buttons are visible on your Checkout page.
-* If they are, test if the error occurs consistently when clicking the PayPal button.
-* If the regular "Place order" button appears instead, there might be an error on your site causing this issue.
+* From the Network tab in the browser console, verify the `button.js` script is loaded
+* The `button.js` script should result in the PayPal script `js?client-id=` loading:
+<a href="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/937b4801-cdab-4ba8-bc30-65ce1c9df451" target="_blank">
+  <img src="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/937b4801-cdab-4ba8-bc30-65ce1c9df451" width="800" height="auto">
+</a>
+
+
+* When the PayPal button script loads, verify if the PayPal smart buttons are visible on your Checkout page.
+* If they are, test if the error occurs when clicking the PayPal button or completing a PayPal payment.
+* If the regular "Place order" button appears instead of the PayPal button, there might be an error on your site causing this issue.
 
 Potential causes to investigate include:
 
