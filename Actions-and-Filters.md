@@ -407,3 +407,17 @@ add_action('init', function () {
     ppcp_refund_order($refund_order, $refund_amount);
 });
 ```
+### Programmatically disable the PayPal smart buttons (grey out/visible but unclickable)
+
+Using the provided filters, you can set the conditions under which you want the PayPal smart buttons to be disabled on the single product page or all other pages. 
+```php
+//Disable buttons on Cart, Mini Cart & Checkout
+add_filter('woocommerce_paypal_payments_buttons_disabled', function (?bool $is_disabled, string $context): bool {
+	return true;
+}, 10, 2);
+
+//Disable buttons on single product
+add_filter('woocommerce_paypal_payments_product_buttons_disabled', function (?bool $is_disabled, \WC_Product $product): bool {
+	return true;
+}, 10, 2);
+```
