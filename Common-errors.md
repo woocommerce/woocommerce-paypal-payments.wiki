@@ -45,6 +45,11 @@ Potential causes to investigate include:
 * Disabled JavaScript in the browser (as PayPal requires JavaScript for operation).
 * For sporadic error occurrences, suggest to buyers the use of modern browsers like Chrome or Firefox.
 
+Things to try if the above information did not help:
+
+* remove/add any entry to the Hide Funding Source(s) setting in the Standard Payments tab and save the settings, visit Checkout again
+* change any button style setting (e.g. Layout or Color)
+
 By following these steps, you should generally be able to figure out the cause of the error and deploy an appropriate solution.
 
 Should you still face difficulties in diagnosing the issue, please [contact our support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) for further assistance.
