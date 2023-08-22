@@ -48,7 +48,10 @@ The PayPal Subscriptions integration is currently an opt-in feature and can be e
 
 After activating the WooCommerce Subscriptions plugin and PayPal Subscriptions features, navigate to the **Standard Payments** tab in the plugin settings and set the `Subscriptions Mode` to `PayPal Subscriptions`.
 
-You can optionally enable the Vaulting feature if the connected PayPal merchant has [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval). However, it might be more advantageous to set the `Subscriptions Mode` to `PayPal Vaulting` for more flexible subscription payment processing. 
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/b6da4655-ce6d-43ce-bc08-e23804242f46)
+
+
+You can optionally enable the Vaulting feature if the connected PayPal merchant has [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval). However, if already approved for Reference Transactions, it might be more advantageous to set the `Subscriptions Mode` to `PayPal Vaulting` for more flexible subscription payment processing. 
 
 
 ### Functionality Breakdown
