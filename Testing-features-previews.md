@@ -210,8 +210,7 @@ You can optionally enable the Vaulting feature if the connected PayPal merchant 
 * Subscriptions can be temporarily suspended and canceled
 
 ### Unsupported Functionalities (as of now)
-* **Variable Subscription** type products
-* Multiple subscription products with different billing intervals in the same cart
+* Multiple products & subscriptions with different billing intervals in the same cart
 * Synchronized or prorated subscription payments
 * [All Products for Subscriptions plugin](https://woocommerce.com/products/all-products-for-woocommerce-subscriptions/) (or similar third-party subscription plans)
 * Billing date modifications
@@ -226,13 +225,17 @@ You can optionally enable the Vaulting feature if the connected PayPal merchant 
 3. Set the `Subscriptions Mode` setting to `PayPal Subscriptions`
 4. Navigate to Products > All Products
 5. Create a new product or edit an existing one
-6. Make sure the product type is set to **Simple Subscription** (**Variable Subscription** type products will be supported later)
+6. Make sure the product type is set to **Simple Subscription** or **Variable Subscription**
 7. Make sure the `Connect to PayPal` checkbox is checked and a `Plan Name` is specified
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/9c75b19e-ed60-4480-b569-a7cd028c6e73)
 8. Click **Publish** or **Update** to save the product and create the PayPal Subscription product & plan
 9. The PayPal Subscription product & plan is linked from the product and can now be purchased 
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/865fc8df-e5f8-4006-a6b0-9dbc8b350688)
+
+**Note:** As long as the subscription product is linked to a PayPal product and plan, certain attributes like billing interval cannot be changed.
 
 ### PayPal Subscriptions buyer experience
-The buyer experience for PayPal Subscriptions closely mirrors the process of making [regular payments](https://woocommerce.com/document/woocommerce-paypal-payments/#customer-experience). The main difference is that the buyer can see more details about the subscription and update it within the PayPal systems.
+The buyer experience for PayPal Subscriptions closely mirrors the process of making [regular payments](https://woocommerce.com/document/woocommerce-paypal-payments/#customer-experience). The main difference is that the buyer can see more details about the subscription and update it within the PayPal system.
 1. Buyer visits a subscription product with a linked PayPal Subscription plan
 2. Buyer clicks the PayPal button, e.g. on the single product page
 3. The PayPal popup opens and the buyer logs in with their PayPal account (guest subscription payments without a PayPal account are not possible)
@@ -276,3 +279,7 @@ No. Paypal Subscriptions are a complementary feature that is geared primarily to
 
 Yes. If the `Subscriptions Mode` setting is configured with `PayPal Subscriptions` and the Vaulting feature is enabled, any subscription-type product linked to an active PayPal Subscription plan will be managed by PayPal and won't use payment methods saved in the Vault. In that case, only non-subscription type products can be purchased with payment methods saved in the Vault.
 
+#### **How can a buyer view their subscription at PayPal?**
+
+The subscription in the my-account section contains a link to the PayPal dashboard from where the buyer can see the subscription details at PayPal.
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/1626e106-11b7-4f9c-b7ea-c2cbab2d8477)
