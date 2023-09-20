@@ -22,6 +22,10 @@
 ### Feature previews (beta testing)
 [What are feature previews for?](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews#what-are-feature-previews-for)
 
-[How to test WooCommerce Blocks with PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews#how-to-test-woocommerce-blocks-with-paypal-payments)
+Currently available feature previews:
 
 [How to test PayPal Subscriptions with PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews#how-to-test-paypal-subscriptions-with-paypal-payments)
+
+[How to test Apple Pay with PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews#how-to-test-apple-pay-with-paypal-payments)
+
+[How to test Google Pay with PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews#how-to-test-google-pay-with-paypal-payments)
