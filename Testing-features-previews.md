@@ -1,9 +1,10 @@
 # What is the purpose of feature previews?
 The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
 
-The current PayPal Payments version includes one feature preview for testing:
-* **[Already released in [version 2.2.0](https://github.com/woocommerce/woocommerce-paypal-payments/releases/tag/2.2.0)]**  [Express Cart/Checkout buttons for WooCommerce Blocks](https://woocommerce.com/document/woocommerce-paypal-payments/#woocommerce-blocks)
+The current PayPal Payments (pre-release) version includes the following feature previews for testing:
 * **PayPal Subscriptions enabling automatic payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval), (also known as [Reference Transactions](https://woocommerce.com/document/paypal-reference-transactions/))**
+* Apple Pay (TBA)
+* Google Pay (TBA)
 
 Feature previews must be manually enabled before they can be used. Enabling these features allows you to test them and provide early feedback before they are available to everyone by default in a future update.
 
@@ -11,9 +12,6 @@ Feature previews must be manually enabled before they can be used. Enabling thes
 Please try out these features in a separate staging environment to ensure everything works according to your expectations before considering to deploy them in a production environment. We advise you to proceed with caution and closely monitor the plugin activity when using the feature previews in a production environment.**
 
 Please follow the instructions below to test these features, and if you encounter any potential issues or questions while testing, please [contact the support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
-
-
-* [How to test PayPal Subscriptions with PayPal Payments](#how-to-test-paypal-subscriptions-with-paypal-payments)
 
 [Early feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
 
