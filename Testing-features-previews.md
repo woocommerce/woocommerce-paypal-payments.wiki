@@ -2,9 +2,10 @@
 The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
 
 The current PayPal Payments (pre-release) version includes the following feature previews for testing:
-* **PayPal Subscriptions enabling automatic payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval), (also known as [Reference Transactions](https://woocommerce.com/document/paypal-reference-transactions/))**
-* Apple Pay (TBA)
-* Google Pay (TBA)
+* [**PayPal Subscriptions**](#how-to-test-paypal-subscriptions-with-paypal-payments) (automatic subscription renewal payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval))
+
+* [**Apple Pay**](#how-to-test-apple-pay-with-paypal-payments)
+* [**Google Pay**](#how-to-test-google-pay-with-paypal-payments)
 
 Feature previews must be manually enabled before they can be used. Enabling these features allows you to test them and provide early feedback before they are available to everyone by default in a future update.
 
@@ -143,3 +144,62 @@ Yes. If the `Subscriptions Mode` setting is configured with `PayPal Subscription
 
 The subscription in the my-account section contains a link to the PayPal dashboard from where the buyer can see the subscription details at PayPal.
 ![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/1626e106-11b7-4f9c-b7ea-c2cbab2d8477)
+
+---
+
+## How to Test Apple Pay with PayPal Payments
+
+### The Purpose of the Apple Pay Integration
+Apple Pay offers a convenient and secure payment method for many users on iOS devices. Historically, integrating Apple Pay required a direct relationship with Apple and often involved complex developer tasks. This new feature simplifies the integration, allowing even small businesses to offer Apple Pay as a payment option via PayPal.
+
+### Required Preparations
+#### Site requirements:
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/) plugin in any recent version
+* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.3.0-rc2** or higher 
+* WooCommerce store location must be set to US/UK/CA
+
+### Account Requirements
+* US merchants only
+* Must sign up for Apple Pay (disconnect account from the plugin, onboard again with Apple Pay option checked)
+* Must register all used (sub)domains for Apple Pay at PayPal ([Sandbox Registration](https://www.sandbox.paypal.com/businessmanage/account/payments) / [Live Registration](https://www.paypal.com/businessmanage/account/payments))
+
+#### Enabling Apple Pay Features
+The Apple Pay integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
+
+* **Option 1**: Add `add_filter( 'woocommerce.feature-flags.woocommerce_paypal_payments.applepay_enabled', '__return_true' );` to a plugin like [Code Snippets](https://wordpress.org/plugins/code-snippets/). Adding it to the `functions.php` file of the active (child) theme probably will **not** work as the theme is loaded too late.
+
+* **Option 2**: Add `putenv( 'PCP_APPLEPAY_ENABLED=1' );` to the `wp-config.php` file
+
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=17u5bSBrS0uhnauQ0m6GWelekouhE_K5f). Activate this plugin to enable the Apple Pay & Google Pay features in PayPal Payments version **2.3.0-rc1** or higher.
+
+[![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/ffe96435-6a9e-4b0c-adad-1464dc999917)](https://drive.google.com/uc?export=download&id=17u5bSBrS0uhnauQ0m6GWelekouhE_K5f)
+
+---
+
+## How to Test Google Pay with PayPal Payments
+
+### The Purpose of the Google Pay Integration
+Google Pay offers a seamless payment experience for Android and web users. Historically, integrating Google Pay required specific technical configurations. This new feature streamlines the process, enabling businesses of all sizes to offer Google Pay as a payment option through PayPal.
+
+### Required Preparations
+#### Site requirements:
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/) plugin in any recent version
+* [WooCommerce PayPal Payments](https://github.com/woocommerce/woocommerce-paypal-payments/releases) plugin version **2.3.0-rc2** or higher 
+* WooCommerce store location must be set to US/UK/CA
+
+### Account Requirements
+* US merchants only
+* Must sign up for Google Pay (disconnect account from the plugin, onboard again with Google Pay option checked)
+
+#### Enabling Google Pay Features
+The Google Pay integration is currently an opt-in feature and can be enabled through a code snippet or a small plugin.
+
+* **Option 1**: Add `add_filter( 'woocommerce.feature-flags.woocommerce_paypal_payments.googlepay_enabled', '__return_true' );` to a plugin like [Code Snippets](https://wordpress.org/plugins/code-snippets/). Adding it to the `functions.php` file of the active (child) theme probably will **not** work as the theme is loaded too late.
+
+* **Option 2**: Add `putenv( 'PCP_GOOGLEPAY_ENABLED=1' );` to the `wp-config.php` file
+
+* **Option 3**: Alternatively, you can [**download and install this plugin**](https://drive.google.com/uc?export=download&id=17u5bSBrS0uhnauQ0m6GWelekouhE_K5f). Activate this plugin to enable the Apple Pay & Google Pay features in PayPal Payments version **2.3.0-rc2** or higher.
+
+[![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/ffe96435-6a9e-4b0c-adad-1464dc999917)](https://drive.google.com/uc?export=download&id=17u5bSBrS0uhnauQ0m6GWelekouhE_K5f)
+
+
