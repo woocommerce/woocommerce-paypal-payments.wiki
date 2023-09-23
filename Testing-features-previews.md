@@ -1,18 +1,19 @@
 # What is the purpose of feature previews?
-The WooCommerce PayPal Payments development team is constantly expanding the functionality of the WooCommerce PayPal Payments plugin with the latest features that PayPal offers.
+
+The WooCommerce PayPal Payments development team is dedicated to continuously integrating the latest features from PayPal. These Feature Previews are our way of letting you experience new features and provide invaluable feedback before they're incorporated into future updates. They are **opt-in** and require manual activation.
+
+### **Disclaimer** 
+
+**Please be aware that feature previews may not be fully developed or tested and could contain bugs or other issues. Their improvement and finalization will be based on our feature roadmap and your feedback.**
+
+**We strongly recommend** testing these features in a staging environment first to ensure they align with your expectations. If you do choose to use them in a production environment, please proceed with caution and closely monitor the plugin's activity.
+
+For instructions on testing these features, see below. If you encounter any issues or have questions during testing, please [reach out to our support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
 
 The current PayPal Payments (pre-release) version includes the following feature previews for testing:
 * [**PayPal Subscriptions**](#how-to-test-paypal-subscriptions-with-paypal-payments) (automatic subscription renewal payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval))
-
-* [**Apple Pay**](#how-to-test-apple-pay-with-paypal-payments)
-* [**Google Pay**](#how-to-test-google-pay-with-paypal-payments)
-
-Feature previews must be manually enabled before they can be used. Enabling these features allows you to test them and provide early feedback before they are available to everyone by default in a future update.
-
-**Disclaimer: The feature previews are not yet fully developed/tested and may have bugs or issues. They will be improved based on the feature roadmap and user feedback.
-Please try out these features in a separate staging environment to ensure everything works according to your expectations before considering to deploy them in a production environment. We advise you to proceed with caution and closely monitor the plugin activity when using the feature previews in a production environment.**
-
-Please follow the instructions below to test these features, and if you encounter any potential issues or questions while testing, please [contact the support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
+* [**Apple Pay**](#how-to-test-apple-pay-with-paypal-payments) (US/UK/CA merchants only)
+* [**Google Pay**](#how-to-test-google-pay-with-paypal-payments) (US/UK/CA merchants only)
 
 [Early feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
 
