@@ -17,6 +17,10 @@ Developers are advised to transition to newer alternatives as soon as possible.
 
 `add_filter('woocommerce.deprecated-flags.woocommerce_paypal_payments.saved_payment_checker_enabled', '__return_true');`
 
+OR
+
+`putenv( 'PCP_SAVED_PAYMENT_CHECKER_ENABLED=1' );`
+
 **Documentation:** 
 <details>
   <summary>Click to reveal feature documentation</summary>
