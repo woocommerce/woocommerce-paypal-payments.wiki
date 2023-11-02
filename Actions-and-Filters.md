@@ -1,6 +1,7 @@
 ### Adding Modules and Accessing the Plugin Container
 
-To interact with the plugin container from an external source, you can utilize the filter provided below to add your custom module. 
+PayPal Payments implements a [modular plugin architecture](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Modular-plugin-architecture). Every "piece of logic" of a complex plugin is considered a "module" and the actual plugin is essentially a collection of multiple smaller plugins.
+To interact with the plugin container from an external source, you can add your custom module by utilizing the filter provided below. 
 
 By doing so, you will be able to access the container and extend or modify its services from within your module. 
 
@@ -52,23 +53,76 @@ For more information on how to work with service providers and modules, refer to
 * [Dhii Module Interface](https://github.com/Dhii/module-interface)
 
 ### Change button placement via render hooks
-The default smart button placement can be modified with these available render hooks:
+
+The placement of the PayPal smart buttons, Pay Later messaging, Apple Pay & Google Pay buttons can be adjusted programmatically. See the [filter examples](#filter-examples) below.
+[This page](https://premmerce.com/woocommerce-hooks-guide/) has a comprehensive list of available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
+
+#### PayPal smart button render hooks:
+* `woocommerce_paypal_payments_single_product_renderer_hook`
+* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`
 * `woocommerce_paypal_payments_checkout_button_renderer_hook`
+* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
+
+#### Advanced Card Processing "Place order" button render hooks:
 * `woocommerce_paypal_payments_checkout_dcc_renderer_hook`
 * `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`
-* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`
-* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
-* `woocommerce_paypal_payments_single_product_renderer_hook`
 
-Example filter to display the smart buttons on the single product page below the `add to cart` button:
+#### Google Pay button render hooks:
+* `woocommerce_paypal_payments_googlepay_single_product_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_cart_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_checkout_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_payorder_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_minicart_button_render_hook`
+
+#### Apple Pay button render hooks:
+* `woocommerce_paypal_payments_applepay_single_product_button_render_hook`
+* `woocommerce_paypal_payments_applepay_cart_button_render_hook`
+* `woocommerce_paypal_payments_applepay_checkout_button_render_hook`
+* `woocommerce_paypal_payments_applepay_payorder_button_render_hook`
+* `woocommerce_paypal_payments_applepay_minicart_button_render_hook`
+
+#### Pay Later messaging:
+Pay Later messaging render hooks:
+* `woocommerce_paypal_payments_home_messages_renderer_hook`
+* `woocommerce_paypal_payments_shop_messages_renderer_hook`
+* `woocommerce_paypal_payments_product_messages_renderer_hook`
+* `woocommerce_paypal_payments_cart_messages_renderer_hook`
+* `woocommerce_paypal_payments_checkout_messages_renderer_hook`
+* `woocommerce_paypal_payments_pay-now_messages_renderer_hook`
+
+Pay Later messaging render priority:
+* `woocommerce_paypal_payments_home_messages_renderer_priority`
+* `woocommerce_paypal_payments_shop_messages_renderer_priority`
+* `woocommerce_paypal_payments_product_messages_renderer_priority`
+* `woocommerce_paypal_payments_cart_messages_renderer_priority`
+* `woocommerce_paypal_payments_checkout_messages_renderer_priority`
+* `woocommerce_paypal_payments_pay-now_messages_renderer_priorityk`
+
+#### Filter Examples:
+Example filter to display the PayPal smart buttons on the single product page below the `add to cart` button:
+(Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.)
 ```php
 add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
     return 'woocommerce_after_add_to_cart_button';
 });
-```
-Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.
 
-[This page](https://premmerce.com/woocommerce-hooks-guide/) has a comprehensive list of available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
+```
+
+Restore <2.4.0 Pay Later messaging Checkout location (within PayPal gateway area instead of above gateway selection)
+
+```php
+add_filter('woocommerce_paypal_payments_checkout_messages_renderer_hook', function () {
+	return 'ppcp_start_button_wrapper_ppcp_gateway';
+});
+```
+
+Change the priority for rendering Pay Later messages on checkout to 20 (can impact ordering when the hook is also used by other elements)
+```php
+add_filter( 'woocommerce_paypal_payments_checkout_messages_renderer_priority', function( $default_priority ) {
+    return 20;
+} );
+```
+
 
 ### Add advanced credit and debit card (ACDC) countries
 PayPal Payments enables the Advanced Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
