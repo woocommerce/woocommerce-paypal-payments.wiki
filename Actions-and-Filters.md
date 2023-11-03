@@ -502,3 +502,9 @@ add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_fa
 
 ### Programmatically disable PayPal buttons
 `woocommerce_paypal_payments_buttons_disabled`
+
+### Webhook order creation
+Enable this to allow PayPal order approved webooks to create WooCommerce orders. This can be useful especially for APM payments when the buyer did not return the Checkout page, resulting in no WooCommerce order being created.
+```php
+add_filter('woocommerce_paypal_payments_order_approved_webhook_can_create_wc_order', '__return_true');
+```
