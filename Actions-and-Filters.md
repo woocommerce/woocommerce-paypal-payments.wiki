@@ -475,3 +475,30 @@ add_filter('woocommerce_paypal_payments_product_buttons_disabled', function (?bo
 	return true;
 }, 10, 2);
 ```
+### Modify cart simulation behavior
+The cart simulation triggers when product attributes change on the single product page. This allows PayPal Payments to bypass the regular WooCommerce cart and instead simulate a separate cart. On high-traffic websites, users may want to modify the cart simulation behavior.
+```php
+//disable simulate cart
+add_filter( 'woocommerce_paypal_payments_simulate_cart_enabled', '__return_false' );
+
+//reduce simulate cart frequency
+function my_custom_simulate_cart_throttling( $throttling ) {
+    return 10000;  // Return 10000 regardless of the initial $throttling value
+}
+add_filter( 'woocommerce_paypal_payments_simulate_cart_throttling', 'my_custom_simulate_cart_throttling' );
+
+//prevent shutdown suppression if there are any problems with the cart behavior
+add_filter( 'woocommerce_paypal_payments_simulate_cart_prevent_updates', '__return_false' );
+```
+
+**Disable PayPal Package Tracking in 2.3.0+**
+Package Tracking functionality is enabled by default since version 2.3.0. Return false to disable the module.
+```php
+add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_false');
+```
+
+### Programmatically disable Pay Later
+`woocommerce_paypal_payments_product_buttons_paylater_disabled` and `woocommerce_paypal_payments_buttons_paylater_disabled`
+
+### Programmatically disable PayPal buttons
+`woocommerce_paypal_payments_buttons_disabled`
