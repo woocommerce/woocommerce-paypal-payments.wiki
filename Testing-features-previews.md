@@ -11,11 +11,14 @@ The WooCommerce PayPal Payments development team is dedicated to continuously in
 For instructions on testing these features, see below. If you encounter any issues or have questions during testing, please [reach out to our support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
 
 The current PayPal Payments (pre-release) version includes the following feature previews for testing:
-* [**PayPal Subscriptions**](#how-to-test-paypal-subscriptions-with-paypal-payments) (automatic subscription renewal payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval))
-* [**Apple Pay**](#how-to-test-apple-pay-with-paypal-payments) (US/UK/CA merchants only)
-* [**Google Pay**](#how-to-test-google-pay-with-paypal-payments) (US/UK/CA merchants only)
+* **There are currently no feature previews available**
 
-[Early feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
+Recently released features:
+* [**PayPal Subscriptions**](https://woo.com/document/woocommerce-paypal-payments/#paypal-subscriptions) (automatic subscription renewal payments without requiring [Vault approval](https://woocommerce.com/document/woocommerce-paypal-payments/#get-vaulting-approval))
+* [**Apple Pay**](https://woo.com/document/woocommerce-paypal-payments/#apple-pay) 
+* [**Google Pay**](https://woo.com/document/woocommerce-paypal-payments/#google-pay)
+
+[Feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
 
 
 ***
