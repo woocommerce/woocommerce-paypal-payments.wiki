@@ -491,7 +491,7 @@ add_filter( 'woocommerce_paypal_payments_simulate_cart_throttling', 'my_custom_s
 add_filter( 'woocommerce_paypal_payments_simulate_cart_prevent_updates', '__return_false' );
 ```
 
-**Disable PayPal Package Tracking in 2.3.0+**
+### Disable PayPal Package Tracking in 2.3.0+
 Package Tracking functionality is enabled by default since version 2.3.0. Return false to disable the module.
 ```php
 add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_false');
