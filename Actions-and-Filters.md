@@ -96,7 +96,7 @@ Pay Later messaging render priority:
 * `woocommerce_paypal_payments_product_messages_renderer_priority`
 * `woocommerce_paypal_payments_cart_messages_renderer_priority`
 * `woocommerce_paypal_payments_checkout_messages_renderer_priority`
-* `woocommerce_paypal_payments_pay-now_messages_renderer_priorityk`
+* `woocommerce_paypal_payments_pay-now_messages_renderer_priority`
 
 #### Filter Examples:
 Example filter to display the PayPal smart buttons on the single product page below the `add to cart` button:
