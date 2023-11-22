@@ -471,7 +471,7 @@ add_filter('woocommerce_paypal_payments_buttons_disabled', function (?bool $is_d
 }, 10, 2);
 
 //Disable buttons on single product
-add_filter('woocommerce_paypal_payments_product_buttons_disabled', function (?bool $is_disabled, \WC_Product $product): bool {
+add_filter('woocommerce_paypal_payments_product_buttons_disabled', function (?bool $is_disabled, $product): bool {
 	return true;
 }, 10, 2);
 ```
