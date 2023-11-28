@@ -20,7 +20,4 @@
 [Get help from plugin support](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help)
 
 ### Feature previews (beta testing)
-[Why feature previews?](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews)
-
-Currently available feature previews:
-- none
+[List of available feature previews](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews)
