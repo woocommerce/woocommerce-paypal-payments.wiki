@@ -1,3 +1,4 @@
+## Plugin Architecture
 ### Adding Modules and Accessing the Plugin Container
 
 PayPal Payments implements a [modular plugin architecture](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Modular-plugin-architecture). Every "piece of logic" of a complex plugin is considered a "module" and the actual plugin is essentially a collection of multiple smaller plugins.
@@ -52,77 +53,8 @@ For more information on how to work with service providers and modules, refer to
 * [Container-Interop Service Provider](https://github.com/container-interop/service-provider)
 * [Dhii Module Interface](https://github.com/Dhii/module-interface)
 
-### Change button placement via render hooks
-
-The placement of the PayPal smart buttons, Pay Later messaging, Apple Pay & Google Pay buttons can be adjusted programmatically. See the [filter examples](#filter-examples) below.
-[This page](https://premmerce.com/woocommerce-hooks-guide/) has a comprehensive list of available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
-
-#### PayPal smart button render hooks:
-* `woocommerce_paypal_payments_single_product_renderer_hook`
-* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`
-* `woocommerce_paypal_payments_checkout_button_renderer_hook`
-* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
-
-#### Advanced Card Processing "Place order" button render hooks:
-* `woocommerce_paypal_payments_checkout_dcc_renderer_hook`
-* `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`
-
-#### Google Pay button render hooks:
-* `woocommerce_paypal_payments_googlepay_single_product_button_render_hook`
-* `woocommerce_paypal_payments_googlepay_cart_button_render_hook`
-* `woocommerce_paypal_payments_googlepay_checkout_button_render_hook`
-* `woocommerce_paypal_payments_googlepay_payorder_button_render_hook`
-* `woocommerce_paypal_payments_googlepay_minicart_button_render_hook`
-
-#### Apple Pay button render hooks:
-* `woocommerce_paypal_payments_applepay_single_product_button_render_hook`
-* `woocommerce_paypal_payments_applepay_cart_button_render_hook`
-* `woocommerce_paypal_payments_applepay_checkout_button_render_hook`
-* `woocommerce_paypal_payments_applepay_payorder_button_render_hook`
-* `woocommerce_paypal_payments_applepay_minicart_button_render_hook`
-
-#### Pay Later messaging:
-Pay Later messaging render hooks:
-* `woocommerce_paypal_payments_home_messages_renderer_hook`
-* `woocommerce_paypal_payments_shop_messages_renderer_hook`
-* `woocommerce_paypal_payments_product_messages_renderer_hook`
-* `woocommerce_paypal_payments_cart_messages_renderer_hook`
-* `woocommerce_paypal_payments_checkout_messages_renderer_hook`
-* `woocommerce_paypal_payments_pay-now_messages_renderer_hook`
-
-Pay Later messaging render priority:
-* `woocommerce_paypal_payments_home_messages_renderer_priority`
-* `woocommerce_paypal_payments_shop_messages_renderer_priority`
-* `woocommerce_paypal_payments_product_messages_renderer_priority`
-* `woocommerce_paypal_payments_cart_messages_renderer_priority`
-* `woocommerce_paypal_payments_checkout_messages_renderer_priority`
-* `woocommerce_paypal_payments_pay-now_messages_renderer_priority`
-
-#### Filter Examples:
-Example filter to display the PayPal smart buttons on the single product page below the `add to cart` button:
-(Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.)
-```php
-add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
-    return 'woocommerce_after_add_to_cart_button';
-});
-
-```
-
-Restore <2.4.0 Pay Later messaging Checkout location (within PayPal gateway area instead of above gateway selection)
-
-```php
-add_filter('woocommerce_paypal_payments_checkout_messages_renderer_hook', function () {
-	return 'ppcp_start_button_wrapper_ppcp_gateway';
-});
-```
-
-Change the priority for rendering Pay Later messages on checkout to 20 (can impact ordering when the hook is also used by other elements)
-```php
-add_filter( 'woocommerce_paypal_payments_checkout_messages_renderer_priority', function( $default_priority ) {
-    return 20;
-} );
-```
-
+***
+## Extend feature availability
 
 ### Add advanced credit and debit card (ACDC) countries
 PayPal Payments enables the Advanced Card Processing for the officially supported countries/currencies as listed here: https://developer.paypal.com/docs/checkout/advanced/#link-eligibility
@@ -170,6 +102,57 @@ add_filter('woocommerce_paypal_payments_supported_country_card_matrix', static f
     return $countries;
 });
 ```
+
+
+***
+## Checkout gateway
+
+### Checkout form field validation before creating the PayPal order
+
+PayPal Payments version 2.0 introduced an early server-side checkout validation when clicking a smart button on the Checkout page. This validation is triggered in a non-standard way and might cause issues on some sites. When implementing your own validation mechanism, consider using the `woocommerce_after_checkout_validation` hook because [validate_checkout](https://github.com/woocommerce/woocommerce/blob/1e94d3fc180783fd17ae096e84b87dda21dfc5e4/plugins/woocommerce/includes/class-wc-checkout.php#L849) is called before opening the popup window when using the early WC validation. To disable early WC validation, use this filter:
+
+```php
+add_filter( 'woocommerce_paypal_payments_early_wc_checkout_validation_enabled', '__return_false' );
+```
+If you are encountering potential compatibility problems with the early WC validation, you may want to try the basic validation instead:
+
+```php
+add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_true' );
+```
+This basic validation prevents users from attempting the payment by displaying an error when not all fields are filled (e.g., terms checkbox). This check happens in the user's browser and does not validate the data on the server.
+In any case, after the buyer confirms the payment in the PayPal popup window, it is only captured after WooCommerce successfully completes its own validation after the popup window closes.
+
+### Adding a gateway icon
+
+While PayPal Payments does not provide a default payment gateway icon, you can add one with a filter like the one below.
+Exchange the `img src` for any icon URL you prefer. 
+```php
+function woocommerce_paypal_payments_gateway_icon( $icon, $id ) {
+    if ( $id === 'ppcp-gateway' ) {
+        return '<img src="' . esc_url( plugins_url( 'woocommerce-paypal-payments/modules/ppcp-wc-gateway/assets/images/paypal.png', ) ) . '" > ';
+	}
+		if ( $id === 'ppcp-pay-upon-invoice-gateway' ) {
+       return '<img src="' . esc_url( plugins_url( 'woocommerce-paypal-payments/modules/ppcp-wc-gateway/assets/images/paypal.png', ) ) . '" > ';
+    } else {
+        return $icon;
+    }
+}
+add_filter( 'woocommerce_gateway_icon', 'woocommerce_paypal_payments_gateway_icon', 10, 2 );
+```
+The `ppcp-pay-upon-invoice-gateway` is only relevant for merchants from Germany.
+
+The Advanced Card Processing feature already provides a selection of default credit card icons depending on the eligibility.
+
+***
+## PayPal Order creation
+
+### Disable item breakdown being sent to PayPal
+
+By default, PayPal Payments sends the items breakdown to PayPal so the purchased items can be seen in the PayPal order. Enbabling this filter will turn off the functionality and leave the PayPal order with no items.
+```php
+add_filter( 'ppcp_ditch_items_breakdown', '__return_true' );
+```
+
 
 ### Modify the order creation request body data
 
@@ -251,58 +234,26 @@ function customize_paypal_order( $patches_array ) {
 add_filter( 'ppcp_patch_order_request_body_data', 'customize_paypal_order', 10 );
 ```
 
+***
+## Order management
 
-### Checkout form field validation before creating the PayPal order
+### Disable PayPal Checkout Gateway migration layer (PPEC Helper)
 
-PayPal Payments version 2.0 introduced an early server-side checkout validation when clicking a smart button on the Checkout page. This validation is triggered in a non-standard way and might cause issues on some sites. To disable early checkout validation, use this filter:
+PayPal Payments [automatically takes over subscriptions](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-checkout-gateway-migration-layer) from the PayPal Checkout plugin.
 
-```php
-add_filter( 'woocommerce_paypal_payments_early_wc_checkout_validation_enabled', '__return_false' );
-```
-If you are encountering potential compatibility problems with the early wc validation, you may want to try the basic validation instead:
-
-```php
-add_filter( 'woocommerce_paypal_payments_basic_checkout_validation_enabled', '__return_true' );
-```
-This basic validation prevents users from attempting the payment by displaying an error when not all fields are filled (e.g., terms checkbox). This check happens in the user's browser and does not validate the data on the server.
-In any case, after the buyer confirms the payment in the PayPal popup window, it is only captured after WooCommerce successfully completes its own validation after the popup window closes.
-
-### Disable smart buttons on the single product page for specific products 
-
-The `woocommerce_paypal_payments_product_supports_payment_request_button` hook can be used to hide the smart buttons on specific product pages. In the example below, the buttons are hidden for subscription-type products:
+Add this filter to disable the subscription migration functionality:
 
 ```php
-function ppcp_remove_single_product_buttons( $enable_button, $product ){
-    if ( $product->is_type( 'subscription' ) ) {
-       $enable_button = false;
-    }
-    return $enable_button;
-}
-add_action( 'woocommerce_paypal_payments_product_supports_payment_request_button', 'ppcp_remove_single_product_buttons', 10, 2 );
+add_filter('woocommerce_paypal_payments_process_legacy_subscriptions', static function(){
+return false;
+});
 ```
-The Cart, Mini Cart, and Checkout buttons are not affected by this filter.
 
-### Adding a gateway icon
-
-While PayPal Payments does not provide a default payment gateway icon, you can add one with a filter like the one below.
-Exchange the `img src` for any icon URL you prefer. 
+### Disable PayPal Package Tracking in 2.3.0+
+[Package Tracking](https://woo.com/document/woocommerce-paypal-payments/#package-tracking) functionality has been enabled by default since version 2.3.0. Return false to disable the module.
 ```php
-function woocommerce_paypal_payments_gateway_icon( $icon, $id ) {
-    if ( $id === 'ppcp-gateway' ) {
-        return '<img src="' . esc_url( plugins_url( 'woocommerce-paypal-payments/modules/ppcp-wc-gateway/assets/images/paypal.png', ) ) . '" > ';
-	}
-		if ( $id === 'ppcp-pay-upon-invoice-gateway' ) {
-       return '<img src="' . esc_url( plugins_url( 'woocommerce-paypal-payments/modules/ppcp-wc-gateway/assets/images/paypal.png', ) ) . '" > ';
-    } else {
-        return $icon;
-    }
-}
-add_filter( 'woocommerce_gateway_icon', 'woocommerce_paypal_payments_gateway_icon', 10, 2 );
+add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_false');
 ```
-The `ppcp-pay-upon-invoice-gateway` is only relevant for merchants from Germany.
-
-The Advanced Card Processing feature already provides a selection of default credit card icons depending on the eligibility.
-
 
 ### Add custom Tracking Carrier/Status
 
@@ -399,23 +350,6 @@ add_action('woocommerce_paypal_payments_after_tracking_is_updated', static funct
 }, 10, 2);
 ```
 
-### Disable PayPal Checkout Gateway migration layer (PPEC Helper)
-
-PayPal Payments [automatically takes over subscriptions](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-checkout-gateway-migration-layer) from the PayPal Checkout plugin.
-
-Add this filter to disable the subscription migration functionality:
-
-```php
-add_filter('woocommerce_paypal_payments_process_legacy_subscriptions', static function(){
-return false;
-});
-```
-### Disable item breakdown being sent to PayPal
-
-By default, PayPal Payments sends the items breakdown to PayPal so the purchased items can be seen in the PayPal order. Enbabling this filter will turn off the functionality and leave the PayPal order with no items.
-```php
-add_filter( 'ppcp_ditch_items_breakdown', '__return_true' );
-```
 
 ### Disable PayPal fee & payout display in WooCommerce order
 
@@ -429,6 +363,12 @@ Use this filter to turn off the fee & payout display:
 add_filter( 'woocommerce_paypal_payments_show_fees_on_order_admin_page', '__return_false' );
 ```
 ![image](https://user-images.githubusercontent.com/70433191/225009274-73519ea8-1f93-4be0-bbdc-9fd8aa6a4e19.png)
+
+### Webhook order creation
+Enable this to allow PayPal order approved webooks to create WooCommerce orders. This can be useful especially for APM payments when the buyer did not return the Checkout page, resulting in no WooCommerce order being created.
+```php
+add_filter('woocommerce_paypal_payments_order_approved_webhook_can_create_wc_order', '__return_true');
+```
 
 ### Programmatically capture, void, or refund a PayPal order
 
@@ -461,6 +401,96 @@ add_action('init', function () {
     ppcp_refund_order($refund_order, $refund_amount);
 });
 ```
+***
+## Smart button customizations
+
+### Change button placement via render hooks
+
+The placement of the PayPal smart buttons, Pay Later messaging, Apple Pay & Google Pay buttons can be adjusted programmatically. See the [filter examples](#filter-examples) below.
+[This page](https://premmerce.com/woocommerce-hooks-guide/) has a comprehensive list of available WooCommerce hooks. Some themes or page builders may not provide all default hooks, which can result in the buttons not rendering.
+
+#### PayPal smart button render hooks:
+* `woocommerce_paypal_payments_single_product_renderer_hook`
+* `woocommerce_paypal_payments_proceed_to_checkout_button_renderer_hook`
+* `woocommerce_paypal_payments_checkout_button_renderer_hook`
+* `woocommerce_paypal_payments_mini_cart_button_renderer_hook`
+
+#### Advanced Card Processing "Place order" button render hooks:
+* `woocommerce_paypal_payments_checkout_dcc_renderer_hook`
+* `woocommerce_paypal_payments_pay_order_dcc_renderer_hook`
+
+#### Google Pay button render hooks:
+* `woocommerce_paypal_payments_googlepay_single_product_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_cart_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_checkout_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_payorder_button_render_hook`
+* `woocommerce_paypal_payments_googlepay_minicart_button_render_hook`
+
+#### Apple Pay button render hooks:
+* `woocommerce_paypal_payments_applepay_single_product_button_render_hook`
+* `woocommerce_paypal_payments_applepay_cart_button_render_hook`
+* `woocommerce_paypal_payments_applepay_checkout_button_render_hook`
+* `woocommerce_paypal_payments_applepay_payorder_button_render_hook`
+* `woocommerce_paypal_payments_applepay_minicart_button_render_hook`
+
+#### Pay Later messaging:
+Pay Later messaging render hooks:
+* `woocommerce_paypal_payments_home_messages_renderer_hook`
+* `woocommerce_paypal_payments_shop_messages_renderer_hook`
+* `woocommerce_paypal_payments_product_messages_renderer_hook`
+* `woocommerce_paypal_payments_cart_messages_renderer_hook`
+* `woocommerce_paypal_payments_checkout_messages_renderer_hook`
+* `woocommerce_paypal_payments_pay-now_messages_renderer_hook`
+
+Pay Later messaging render priority:
+* `woocommerce_paypal_payments_home_messages_renderer_priority`
+* `woocommerce_paypal_payments_shop_messages_renderer_priority`
+* `woocommerce_paypal_payments_product_messages_renderer_priority`
+* `woocommerce_paypal_payments_cart_messages_renderer_priority`
+* `woocommerce_paypal_payments_checkout_messages_renderer_priority`
+* `woocommerce_paypal_payments_pay-now_messages_renderer_priority`
+
+#### Filter Examples:
+Example filter to display the PayPal smart buttons on the single product page below the `add to cart` button:
+(Depending on the theme, this may need custom CSS to add a margin to the `#ppc-button-ppcp-gateway` div.)
+```php
+add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function() {
+    return 'woocommerce_after_add_to_cart_button';
+});
+
+```
+
+Restore <2.4.0 Pay Later messaging Checkout location (within PayPal gateway area instead of above gateway selection)
+
+```php
+add_filter('woocommerce_paypal_payments_checkout_messages_renderer_hook', function () {
+	return 'ppcp_start_button_wrapper_ppcp_gateway';
+});
+```
+
+Change the priority for rendering Pay Later messages on checkout to 20 (can impact ordering when the hook is also used by other elements)
+```php
+add_filter( 'woocommerce_paypal_payments_checkout_messages_renderer_priority', function( $default_priority ) {
+    return 20;
+} );
+```
+
+
+### Disable smart buttons on the single product page for specific products 
+
+The `woocommerce_paypal_payments_product_supports_payment_request_button` hook can be used to hide the smart buttons on specific product pages. In the example below, the buttons are hidden for subscription-type products:
+
+```php
+function ppcp_remove_single_product_buttons( $enable_button, $product ){
+    if ( $product->is_type( 'subscription' ) ) {
+       $enable_button = false;
+    }
+    return $enable_button;
+}
+add_action( 'woocommerce_paypal_payments_product_supports_payment_request_button', 'ppcp_remove_single_product_buttons', 10, 2 );
+```
+The Cart, Mini Cart, and Checkout buttons are not affected by this filter.
+
 ### Programmatically disable the PayPal smart buttons (grey out/visible but unclickable)
 
 Using the provided filters, you can set the conditions under which you want the PayPal smart buttons to be disabled on the single product page or all other pages. 
@@ -491,20 +521,27 @@ add_filter( 'woocommerce_paypal_payments_simulate_cart_throttling', 'my_custom_s
 add_filter( 'woocommerce_paypal_payments_simulate_cart_prevent_updates', '__return_false' );
 ```
 
-### Disable PayPal Package Tracking in 2.3.0+
-Package Tracking functionality is enabled by default since version 2.3.0. Return false to disable the module.
+### Programmatically disable Pay Later
+
 ```php
-add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_false');
+add_filter('woocommerce_paypal_payments_product_buttons_paylater_disabled', '__return_true');
+add_filter('woocommerce_paypal_payments_buttons_paylater_disabled', '__return_true');
 ```
 
-### Programmatically disable Pay Later
-`woocommerce_paypal_payments_product_buttons_paylater_disabled` and `woocommerce_paypal_payments_buttons_paylater_disabled`
-
-### Programmatically disable PayPal buttons
-`woocommerce_paypal_payments_buttons_disabled`
-
-### Webhook order creation
-Enable this to allow PayPal order approved webooks to create WooCommerce orders. This can be useful especially for APM payments when the buyer did not return the Checkout page, resulting in no WooCommerce order being created.
+### Disable Checkout smart buttons
+The PayPal smart buttons can be disabled to fall back to the default "Place order" button, redirecting the buyer to the PayPal website.
 ```php
-add_filter('woocommerce_paypal_payments_order_approved_webhook_can_create_wc_order', '__return_true');
+//Enable "Place order" button for PayPal gateway
+add_filter('woocommerce_paypal_payments_use_place_order_button', '__return_true');
+
+
+//Change the button label - defaults to "Proceed to PayPal"
+add_filter('woocommerce_paypal_payments_place_order_button_text', function() {
+    return __( 'Place order', 'woocommerce' );
+});
+```
+In PayPal Payments 2.4.2 and newer, the Block Checkout automatically presents a PayPal gateway while the Express Block Checkout smart button location is enabled. This gateway can be disabled if you prefer to only present the PayPal express buttons.
+```php
+//Disable the "Proceed to PayPal" PayPal gateway on the Block Checkout page
+add_filter('woocommerce_paypal_payments_blocks_add_place_order_method', '__return_false');
 ```
