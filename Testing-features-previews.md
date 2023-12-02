@@ -54,6 +54,7 @@ The Hosted Card Fields integration is an opt-in feature that can be enabled thro
 ### In development (for the official release)
 * Vaulting & subscription support
 * Save card without purchase
+* Compatibility improvements for the "Place order" button behavior
 
 
 ### Screenshots
@@ -76,8 +77,9 @@ The Hosted Card Fields integration is an opt-in feature that can be enabled thro
 
 ### Benefits of Hosted Card Fields
 
-* Resolves `Hosted Fields payment is already in progress.` warning message that may occur during payments with classic Hosted Fields
+* Resolves `Hosted Fields payment is already in progress.` message that may occur during payments with classic Hosted Fields when the fields were re-rendered after an AJAX reload
 * Modern look out of the box (no longer copies the default theme style)
+* Card field data persists through AJAX reloads
 * Automatically validates fields & highlights invalid data
 
 ![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cf1b77a6-516f-4a0f-8520-c669dfc4c05c)
