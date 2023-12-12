@@ -250,10 +250,14 @@ return false;
 ```
 
 ### Disable PayPal Package Tracking in 2.3.0+
-[Package Tracking](https://woo.com/document/woocommerce-paypal-payments/#package-tracking) functionality has been enabled by default since version 2.3.0. Return false to disable the module.
+[Package Tracking](https://woo.com/document/woocommerce-paypal-payments/#package-tracking) functionality has been enabled by default since version 2.3.0. Return false to disable the module and remove all package tracking features from the integration.
 ```php
 add_filter('woocommerce_paypal_payments_shipment_tracking_enabled', '__return_false');
 ```
+The PayPal Package Tracking metabox can be hidden via **Screen Options**:
+
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/8d447ff5-bee0-4a15-9827-bfa56a9282e1)
+Hiding the metabox this way does not impact the [automatic shipment tracking background sync](https://woo.com/document/woocommerce-paypal-payments/#package-tracking-compatibility).
 
 ### Add custom Tracking Carrier/Status
 
