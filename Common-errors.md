@@ -95,6 +95,7 @@ add_action( 'woocommerce_review_order_before_submit', function() {
         'label'         => 'This checkbox must be checked to proceed with the payment.',
     )); 
 }, 9 );
+
 /**
  * Validate the checkbox on the checkout when clicking "Place order" button & the PayPal smart buttons
  **/
