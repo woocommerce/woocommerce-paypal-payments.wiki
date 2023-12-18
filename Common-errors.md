@@ -88,9 +88,6 @@ Imagine you added custom code to your checkout page, which verifies if certain c
 add_action( 'woocommerce_review_order_before_submit', function() {
     woocommerce_form_field( 'custom_checkbox', array(
         'type'          => 'checkbox',
-        'class'         => array('form-row privacy'),
-        'label_class'   => array('woocommerce-form__label woocommerce-form__label-for-checkbox checkbox'),
-        'input_class'   => array('woocommerce-form__input woocommerce-form__input-checkbox input-checkbox'),
         'required'      => true,
         'label'         => 'This checkbox must be checked to proceed with the payment.',
     )); 
