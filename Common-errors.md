@@ -80,7 +80,7 @@ With this feature disabled, PayPal no longer throws an error when an invoice nu
 
 
 # Custom field not validated when clicking the PayPal button
-Imagine you have a custom code on your page, which verifies if certain conditions are met in the ordered items when clicking “Place order”. The hook `woocommerce_checkout_process` is frequently used for this. If the conditions are not met, it does not allow the order to be placed and displays an error message. Here is an example code snippet to add a checkbox to the checkout page and validate it. The validation step is where the problem occurs:
+Imagine you added custom code to your checkout page, which verifies if certain conditions are met when clicking “Place order”. The hook `woocommerce_checkout_process` is frequently used for validating that the condition is met. If the conditions are not met, it does not allow the order to be placed and displays an error message. Here is an example code snippet to add a checkbox to the checkout page and validate it:
 ```php
 /**
  * Add a checkbox field to the checkout
@@ -107,8 +107,7 @@ add_action( 'woocommerce_checkout_process', function() {
 
 ```
 
-**Q:** What happens? This code works with most payment methods, but the PayPal popup window opens despite the box not being checked.
-
+**Q:** What happens? This code works with most payment methods, but the PayPal popup window opens despite the box not being checked. The validation step does not happen before the payment process starts.
 
 **A:** The hook `woocommerce_checkout_process` is called only after creating the PayPal order (when closing the popup), so it would not be considered when _clicking_ the PayPal button.
 
