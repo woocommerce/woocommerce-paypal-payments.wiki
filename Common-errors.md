@@ -80,48 +80,30 @@ With this feature disabled, PayPal no longer throws an error when an invoice nu
 
 
 # Custom field not validated when clicking the PayPal button
-Imagine you have a custom code on your page, which verifies if certain conditions are met in the ordered items when clicking “Place order”. The hook `woocommerce_checkout_process` is frequently used for this. If the conditions are not met, it does not allow the order to be placed and displays an error message. Here is an example code snippet to add a checkbox to the checkout page, validate it, and add it to the order meta. The validation step is where the problem occurs:
+Imagine you have a custom code on your page, which verifies if certain conditions are met in the ordered items when clicking “Place order”. The hook `woocommerce_checkout_process` is frequently used for this. If the conditions are not met, it does not allow the order to be placed and displays an error message. Here is an example code snippet to add a checkbox to the checkout page and validate it. The validation step is where the problem occurs:
 ```php
 /**
- * Add checkbox field to the checkout
+ * Add a checkbox field to the checkout
  **/
-add_action('woocommerce_after_order_notes', 'my_custom_checkout_field');
- 
-function my_custom_checkout_field( $checkout ) {
- 
-    echo '<div id="my-new-field"><h3>'.__('My Checkbox: ').'</h3>';
- 
-    woocommerce_form_field( 'my_checkbox', array(
+add_action( 'woocommerce_review_order_before_submit', function() {
+    woocommerce_form_field( 'custom_checkbox', array(
         'type'          => 'checkbox',
-        'class'         => array('input-checkbox'),
-        'label'         => __('I have read and agreed.'),
-        'required'  => true,
-        ), $checkout->get_value( 'my_checkbox' ));
- 
-    echo '</div>';
-}
- 
+        'class'         => array('form-row privacy'),
+        'label_class'   => array('woocommerce-form__label woocommerce-form__label-for-checkbox checkbox'),
+        'input_class'   => array('woocommerce-form__input woocommerce-form__input-checkbox input-checkbox'),
+        'required'      => true,
+        'label'         => 'This checkbox must be checked to proceed with the payment.',
+    )); 
+}, 9 );
 /**
- * Process the checkout
+ * Validate the checkbox on the checkout when clicking "Place order" button & the PayPal smart buttons
  **/
-add_action('woocommerce_checkout_process', 'my_custom_checkout_field_process');
- 
-function my_custom_checkout_field_process() {
-    global $woocommerce;
- 
-    // Check if set, if its not set add an error.
-    if (!$_POST['my_checkbox'])
-         $woocommerce->add_error( __('Please agree to my checkbox.') );
-}
- 
-/**
- * Update the order meta with field value
- **/
-add_action('woocommerce_checkout_update_order_meta', 'my_custom_checkout_field_update_order_meta');
- 
-function my_custom_checkout_field_update_order_meta( $order_id ) {
-    if ($_POST['my_checkbox']) update_post_meta( $order_id, 'My Checkbox', esc_attr($_POST['my_checkbox']));
-}
+add_action( 'woocommerce_checkout_process', function() {
+    if ( ! (int) isset( $_POST['custom_checkbox'] ) ) {
+        wc_add_notice( __( 'Please acknowledge the required checkbox.' ), 'error' );
+    }
+});
+
 ```
 
 **Q:** What happens? This code works with most payment methods, but the PayPal popup window opens despite the box not being checked.
@@ -129,4 +111,17 @@ function my_custom_checkout_field_update_order_meta( $order_id ) {
 
 **A:** The hook `woocommerce_checkout_process` is called only after creating the PayPal order (when closing the popup), so it would not be considered when _clicking_ the PayPal button.
 
-To solve this problem, you can use the hook `woocommerce_after_checkout_validation` because [validate_checkout](https://github.com/woocommerce/woocommerce/blob/1e94d3fc180783fd17ae096e84b87dda21dfc5e4/plugins/woocommerce/includes/class-wc-checkout.php#L849) is called before opening the popup window.
+To solve this problem, you can use the hook `woocommerce_after_checkout_validation` because [validate_checkout](https://github.com/woocommerce/woocommerce/blob/1e94d3fc180783fd17ae096e84b87dda21dfc5e4/plugins/woocommerce/includes/class-wc-checkout.php#L849) is called after clicking the smart button but before loading the popup window.
+```php
+/**
+ * Validate the checkbox field on the checkout when clicking "Place order" button
+ **/
+add_action( 'woocommerce_after_checkout_validation', function() {
+    if ( ! (int) isset( $_POST['custom_checkbox'] ) ) {
+        wc_add_notice( __( 'Please acknowledge the required checkbox.' ), 'error' );
+    }
+});
+
+```
+
+Alternatively, enabling the [basic validation](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Actions-and-Filters#checkout-form-field-validation-before-creating-the-paypal-order) can help validate custom fields.
