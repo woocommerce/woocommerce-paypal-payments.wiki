@@ -100,7 +100,7 @@ add_action( 'woocommerce_review_order_before_submit', function() {
  * Validate the checkbox on the checkout when clicking "Place order" button & the PayPal smart buttons
  **/
 add_action( 'woocommerce_checkout_process', function() {
-    if ( ! (int) isset( $_POST['custom_checkbox'] ) ) {
+    if ( ! isset( $_POST['custom_checkbox'] ) ) {
         wc_add_notice( __( 'Please acknowledge the required checkbox.' ), 'error' );
     }
 });
@@ -118,7 +118,7 @@ To solve this problem, you can use the hook `woocommerce_after_checkout_validati
  * Validate the checkbox field on the checkout when clicking "Place order" button
  **/
 add_action( 'woocommerce_after_checkout_validation', function() {
-    if ( ! (int) isset( $_POST['custom_checkbox'] ) ) {
+    if ( ! isset( $_POST['custom_checkbox'] ) ) {
         wc_add_notice( __( 'Please acknowledge the required checkbox.' ), 'error' );
     }
 });
