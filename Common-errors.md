@@ -77,3 +77,56 @@ But to disable this feature at PayPal, follow these steps:
 3. Under the "Block accidental payments:" section, select the option "No, allow multiple payments per invoice ID"
 
 With this feature disabled, PayPal no longer throws an error when an invoice number that already exists in the system is submitted.
+
+
+# Custom field not validated when clicking the PayPal button
+Imagine you have a custom code on your page, which verifies if certain conditions are met in the ordered items when clicking “Place order”. The hook `woocommerce_checkout_process` is frequently used for this. If the conditions are not met, it does not allow the order to be placed and displays an error message. Here is an example code snippet to add a checkbox to the checkout page, validate it, and add it to the order meta. The validation step is where the problem occurs:
+```php
+/**
+ * Add checkbox field to the checkout
+ **/
+add_action('woocommerce_after_order_notes', 'my_custom_checkout_field');
+ 
+function my_custom_checkout_field( $checkout ) {
+ 
+    echo '<div id="my-new-field"><h3>'.__('My Checkbox: ').'</h3>';
+ 
+    woocommerce_form_field( 'my_checkbox', array(
+        'type'          => 'checkbox',
+        'class'         => array('input-checkbox'),
+        'label'         => __('I have read and agreed.'),
+        'required'  => true,
+        ), $checkout->get_value( 'my_checkbox' ));
+ 
+    echo '</div>';
+}
+ 
+/**
+ * Process the checkout
+ **/
+add_action('woocommerce_checkout_process', 'my_custom_checkout_field_process');
+ 
+function my_custom_checkout_field_process() {
+    global $woocommerce;
+ 
+    // Check if set, if its not set add an error.
+    if (!$_POST['my_checkbox'])
+         $woocommerce->add_error( __('Please agree to my checkbox.') );
+}
+ 
+/**
+ * Update the order meta with field value
+ **/
+add_action('woocommerce_checkout_update_order_meta', 'my_custom_checkout_field_update_order_meta');
+ 
+function my_custom_checkout_field_update_order_meta( $order_id ) {
+    if ($_POST['my_checkbox']) update_post_meta( $order_id, 'My Checkbox', esc_attr($_POST['my_checkbox']));
+}
+```
+
+**Q:** What happens? This code works with most payment methods, but the PayPal popup window opens despite the box not being checked.
+
+
+**A:** The hook `woocommerce_checkout_process` is called only after creating the PayPal order (when closing the popup), so it would not be considered when _clicking_ the PayPal button.
+
+To solve this problem, you can use the hook `woocommerce_after_checkout_validation` because [validate_checkout](https://github.com/woocommerce/woocommerce/blob/1e94d3fc180783fd17ae096e84b87dda21dfc5e4/plugins/woocommerce/includes/class-wc-checkout.php#L849) is called before opening the popup window.
