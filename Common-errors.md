@@ -94,7 +94,7 @@ add_action( 'woocommerce_review_order_before_submit', function() {
 }, 9 );
 
 /**
- * Validate the checkbox on the checkout when clicking "Place order" button & the PayPal smart buttons
+ * Validate the checkbox on the checkout when clicking "Place order" button
  **/
 add_action( 'woocommerce_checkout_process', function() {
     if ( ! isset( $_POST['custom_checkbox'] ) ) {
@@ -111,7 +111,7 @@ add_action( 'woocommerce_checkout_process', function() {
 To solve this problem, you can use the hook `woocommerce_after_checkout_validation` because [validate_checkout](https://github.com/woocommerce/woocommerce/blob/1e94d3fc180783fd17ae096e84b87dda21dfc5e4/plugins/woocommerce/includes/class-wc-checkout.php#L849) is called after clicking the smart button but before loading the popup window.
 ```php
 /**
- * Validate the checkbox field on the checkout when clicking "Place order" button
+ * Validate the checkbox field on the checkout when clicking "Place order" button & the PayPal smart buttons
  **/
 add_action( 'woocommerce_after_checkout_validation', function() {
     if ( ! isset( $_POST['custom_checkbox'] ) ) {
