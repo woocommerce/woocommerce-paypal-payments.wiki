@@ -551,6 +551,7 @@ add_filter('woocommerce_paypal_payments_blocks_add_place_order_method', '__retur
 ```
 
 ### Translate smart button labels
+By default, PayPal automatically translates the button labels based on the browser/device preferences of the website visitor. So every user may see personalized button languages. PayPal supports the following locale codes: https://developer.paypal.com/reference/locale-codes/
 You can either add a new language to the Smart Button Language selector to choose from the Standard Payments tab: 
 ```php
 add_filter( 'woocommerce_paypal_payments_button_locales', function( $locales ) {
@@ -560,7 +561,7 @@ add_filter( 'woocommerce_paypal_payments_button_locales', function( $locales ) {
     return $locales;
 });
 ```
-Or you can directly override the language to the buttons without creating a new language selection in the settings.
+Or you can directly override the language to the buttons without creating a new language selection in the plugin settings.
 ```php
 add_filter('woocommerce_paypal_payments_smart_buttons_locale', static function(string $locale): string {
 	return 'es_MX';
