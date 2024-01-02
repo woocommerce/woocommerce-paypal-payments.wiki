@@ -549,3 +549,20 @@ In PayPal Payments 2.4.2 and newer, the Block Checkout automatically presents a 
 //Disable the "Proceed to PayPal" PayPal gateway on the Block Checkout page
 add_filter('woocommerce_paypal_payments_blocks_add_place_order_method', '__return_false');
 ```
+
+### Translate smart button labels
+You can either add a new language to the Smart Button Language selector to choose from the Standard Payments tab: 
+```php
+add_filter( 'woocommerce_paypal_payments_button_locales', function( $locales ) {
+    // Add your custom locale to the existing array.
+    $locales['es_MX'] = __( 'Custom Spanish (Mexico)', 'woocommerce-paypal-payments' );
+
+    return $locales;
+});
+```
+Or you can directly override the language to the buttons without creating a new language selection in the settings.
+```php
+add_filter('woocommerce_paypal_payments_smart_buttons_locale', static function(string $locale): string {
+	return 'es_MX';
+});
+```
