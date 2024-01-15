@@ -510,23 +510,28 @@ add_filter('woocommerce_paypal_payments_product_buttons_disabled', function (?bo
 }, 10, 2);
 ```
 ### Modify cart simulation behavior
-The cart simulation triggers when product attributes change on the single product page. This allows PayPal Payments to bypass the regular WooCommerce cart and instead simulate a separate cart. On high-traffic websites, users may want to modify the cart simulation behavior.
-```php
-//disable simulate cart
-add_filter( 'woocommerce_paypal_payments_simulate_cart_enabled', '__return_false' );
+The cart simulation triggers when product attributes change on the single product page. 
+This allows PayPal Payments to bypass the regular WooCommerce cart and instead simulate a separate cart for operations such as calculating the Pay Later messaging installment amounts on variable or composite products. 
+On high-traffic websites or to avoid potential plugin compatibility issues, you may want to modify the cart simulation behavior. Without the cart simulation, the plugin will continue to operate but the Pay Later messaging may not display accurate installment amounts at all times on the single product page.
 
-//reduce simulate cart frequency
+Apply this filter to disable the cart simulation:
+```php
+add_filter( 'woocommerce_paypal_payments_simulate_cart_enabled', '__return_false' );
+```
+Apply this filter to reduce simulate cart frequency instead of disabling it:
+```php
 function my_custom_simulate_cart_throttling( $throttling ) {
-    return 10000;  // Return 10000 regardless of the initial $throttling value
+    return 10000;  // Returning 10000 will trigger the cart simulation no more than once every 10 seconds
 }
 add_filter( 'woocommerce_paypal_payments_simulate_cart_throttling', 'my_custom_simulate_cart_throttling' );
-
-//prevent shutdown suppression if there are any problems with the cart behavior
+```
+Apply this filter to prevent shutdown suppression. This can help when the cart simulation should remain active, but is potentially causing race conditions resulting in empty carts after adding a product:
+```php
 add_filter( 'woocommerce_paypal_payments_simulate_cart_prevent_updates', '__return_false' );
 ```
 
 ### Programmatically disable Pay Later
-
+Apply these filters to disable the Pay Later button & messaging on the single product pages and the rest of the site:
 ```php
 add_filter('woocommerce_paypal_payments_product_buttons_paylater_disabled', '__return_true');
 add_filter('woocommerce_paypal_payments_buttons_paylater_disabled', '__return_true');
