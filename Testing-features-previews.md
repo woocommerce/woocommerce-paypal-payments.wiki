@@ -12,6 +12,7 @@ For instructions on testing these features, see below. If you encounter any issu
 
 The current PayPal Payments (pre-release) version includes the following feature previews for testing:
 * **[Hosted Card Fields](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews/#how-to-test-hosted-card-fields)**
+* **[Pay Later messaging Configurator](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews/#how-to-test-the-pay-later-messaging-configurator)**
 
 [Feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
 
@@ -84,3 +85,9 @@ The Hosted Card Fields integration is an opt-in feature that can be enabled thro
 
 ![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cf1b77a6-516f-4a0f-8520-c669dfc4c05c)
 
+***
+
+
+## How to test the Pay Later messaging Configurator
+
+-TBD-
