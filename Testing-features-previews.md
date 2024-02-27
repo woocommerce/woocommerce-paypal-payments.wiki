@@ -90,4 +90,22 @@ The Hosted Card Fields integration is an opt-in feature that can be enabled thro
 
 ## How to test the Pay Later messaging Configurator
 
--TBD-
+### The Purpose of the Pay Later Configurator
+PayPal continues to enhance their Pay Later offerings to provide merchants with the latest features. The PayPal Pay Later Configurator is a javascript module primarily responsible for handling the Pay Later messaging configuration
+the PayPal Buy Now Pay Later upstream messaging configuration flow on PayPal's partner
+platforms.
+
+### Required preparations
+#### Site requirements: 
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/) plugin in any recent version
+* A special [WooCommerce PayPal Payments](https://drive.google.com/uc?export=download&id=1lS7GhozjAiDU5duL8itUpt4QudfVklyt) plugin version
+* [Pay Later supported](https://woo.com/document/woocommerce-paypal-payments/#pay-later) store location
+
+#### Enabling the Pay Later Configurator
+The Pay Later Configurator is an opt-in feature that can be enabled with a special plugin version.
+
+* To activate the Pay Later Configurator, [**download and install this special PayPal Payments plugin version**](https://drive.google.com/uc?export=download&id=1lS7GhozjAiDU5duL8itUpt4QudfVklyt). 
+* This version can replace your existing PayPal Payments plugin. [How to manually install a plugin via WordPress Admin](https://wordpress.org/documentation/article/manage-plugins/#upload-via-wordpress-admin)
+
+Using this plugin version, the Pay Later settings tab in the PayPal Payments configuration presents the new Pay Later Configurator to control the messaging presentment:
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/3184d6a9-c587-4361-af14-7b469b3b1000)
