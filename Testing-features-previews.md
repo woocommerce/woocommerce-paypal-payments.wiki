@@ -106,7 +106,7 @@ platforms.
 #### Enabling the Pay Later Configurator
 The Pay Later Configurator is an opt-in feature that can be enabled with a special plugin version.
 
-* To activate the Pay Later Configurator, [**download and install this special PayPal Payments plugin version**](https://drive.google.com/uc?export=download&id=1lS7GhozjAiDU5duL8itUpt4QudfVklyt). 
+* To activate the Pay Later Configurator, [**download and install this special PayPal Payments plugin version**](https://drive.google.com/uc?export=download&id=1lS7GhozjAiDU5duL8itUpt4QudfVklyt) (the download may take a few seconds) 
 * This version can replace your existing PayPal Payments plugin. [How to manually install a plugin via WordPress Admin](https://wordpress.org/documentation/article/manage-plugins/#upload-via-wordpress-admin)
 
 Using this plugin version, the Pay Later settings tab in the PayPal Payments configuration presents the new Pay Later Configurator to control the messaging presentment:
