@@ -11,7 +11,7 @@ The WooCommerce PayPal Payments development team is dedicated to continuously in
 For instructions on testing these features, see below. If you encounter any issues or have questions during testing, please [reach out to our support team directly](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help).
 
 The current PayPal Payments (pre-release) version includes the following feature previews for testing:
-* **[Hosted Card Fields](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews/#how-to-test-hosted-card-fields)**
+* **[Hosted Card Fields](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews/#how-to-test-hosted-card-fields)** (already launched in selected regions
 * **[Pay Later messaging Configurator](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Testing-features-previews/#how-to-test-the-pay-later-messaging-configurator)**
 
 [Feedback](https://woocommerce.com/document/woocommerce-paypal-payments/#feedback) about new features is always appreciated by the development team.
@@ -85,14 +85,16 @@ The Hosted Card Fields integration is an opt-in feature that can be enabled thro
 
 ![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/cf1b77a6-516f-4a0f-8520-c669dfc4c05c)
 
+
+
 ***
 
 
-## How to test the Pay Later messaging Configurator
+
+## How to test the Pay Later Configurator
 
 ### The Purpose of the Pay Later Configurator
-PayPal continues to enhance their Pay Later offerings to provide merchants with the latest features. The PayPal Pay Later Configurator is a javascript module primarily responsible for handling the Pay Later messaging configuration
-the PayPal Buy Now Pay Later upstream messaging configuration flow on PayPal's partner
+PayPal continues to enhance its Pay Later offerings to provide merchants with the latest conversion-enhancing features. The PayPal Pay Later Configurator is a javascript module primarily responsible for handling the PayPal Buy Now Pay Later upstream messaging configuration flow on PayPal's partner
 platforms.
 
 ### Required preparations
