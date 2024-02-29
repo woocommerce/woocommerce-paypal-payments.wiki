@@ -374,37 +374,90 @@ Enable this to allow PayPal order approved webooks to create WooCommerce orders.
 add_filter('woocommerce_paypal_payments_order_approved_webhook_can_create_wc_order', '__return_true');
 ```
 
-### Programmatically capture, void, or refund a PayPal order
+### Programmatically capture, reauthorize, void, or refund a PayPal order
 
-Using the provided functions, you can programmatically perform capture, void, or refund actions on PayPal orders. Please note that performing these actions will not immediately change the state of the WooCommerce order. However, the respective order may be updated by a webhook after a short time.
+Using the provided functions, you can programmatically perform capture, reauthorize, void, or refund actions on PayPal orders. Please note that performing these actions will not immediately change the state of the WooCommerce order. However, the respective order may be updated by a webhook after a short time.
 
-Here's an example of how to use these functions:
+Here are examples of how to use these API functions:
 
+#### Capture authorized payments
 ```php
 use function WooCommerce\PayPalCommerce\Api\ppcp_capture_order;
+
+add_action('init', function () {
+
+	// Get the order with the specified number.
+    $capture_order_number = 123;
+    $capture_order = wc_get_order($capture_order_number);
+
+	try {
+		// Capture the order.
+		ppcp_capture_order($capture_order);
+	} catch (\Exception $exception) {
+		echo($exception->getMessage());
+	}
+});
+```
+#### Reauthorize authorized payments
+```php
+use function WooCommerce\PayPalCommerce\Api\ppcp_reauthorize_order;
+
+add_action('init', function () {
+
+	// Get the order with the specified number.
+	$reauthorize_order_number = 123;
+	$reauthorize_order = wc_get_order($reauthorize_order_number);
+
+	try {
+		// Reauthorize the order.
+		ppcp_reauthorize_order($reauthorize_order);
+	} catch (\Exception $exception) {
+		echo($exception->getMessage());
+	}
+});
+```
+
+#### Void authorized payments
+```php
 use function WooCommerce\PayPalCommerce\Api\ppcp_void_order;
+
+add_action('init', function () {
+
+	// Get the order with the specified number.
+    $void_order_number = 123;
+    $void_order = wc_get_order($void_order_number);
+
+	try {
+		// Void the order.
+		ppcp_void_order($void_order);
+	} catch (\Exception $exception) {
+		echo($exception->getMessage());
+	}
+});
+```
+#### Refund captured payments
+```php
 use function WooCommerce\PayPalCommerce\Api\ppcp_refund_order;
 
 add_action('init', function () {
 
-    // Capture the order.
-    $capture_order_number = 456;
-    $capture_order = wc_get_order($capture_order_number);
-    ppcp_capture_order($capture_order);
-
-    // Void the order.
-    $void_order_number = 123;
-    $void_order = wc_get_order($void_order_number);
-    ppcp_void_order($void_order);
-
-    // Refund the order with the specified amount.
-    $refund_order_number = 789;
+	// Get the order with the specified number.
+    $refund_order_number = 123;
     $refund_order = wc_get_order($refund_order_number);
-    $total_amount = $refund_order->get_total(); // In this case, get the total amount for the refund order.
+	// In this case, get the total amount for the refund order.
+    $total_amount = $refund_order->get_total(); 
     $refund_amount = $total_amount;
-    ppcp_refund_order($refund_order, $refund_amount);
+    
+	try {
+		// Refund the order.
+		ppcp_refund_order($refund_order, $refund_amount);
+	} catch (\Exception $exception) {
+		echo($exception->getMessage());
+	}
 });
 ```
+
+
 ***
 ## Smart button customizations
 
