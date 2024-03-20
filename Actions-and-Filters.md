@@ -626,3 +626,11 @@ add_filter('woocommerce_paypal_payments_smart_buttons_locale', static function(s
 	return 'es_MX';
 });
 ```
+
+### Disable Pay Later messaging Configurator in 2.6.0+
+Update 2.6.0 introduced the [Pay Later messaging configurator](https://woo.com/document/woocommerce-paypal-payments/#pay-later-messaging-config), which replaces the [legacy Pay Later configuration](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Deprecated-functionality#version-260-2024-03-20).
+
+The legacy Pay Later configuration can be restored with this code snippet: 
+```php
+add_filter( 'woocommerce.feature-flags.woocommerce_paypal_payments.paylater_configurator_enabled', '__return_false' );
+```
