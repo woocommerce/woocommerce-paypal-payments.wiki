@@ -17,7 +17,8 @@ Developers are advised to transition to newer alternatives as soon as possible.
 **Documentation:** 
 <details>
   <summary>Click to reveal feature documentation</summary>
-[Pay Later Messaging](https://woo.com/document/woocommerce-paypal-payments/#pay-later-messaging-config)
+Pay Later Messaging
+
 Pay Later messaging lets your buyers know they can buy now and pay later, if they check out with PayPal. Adding messaging to your website can help improve conversion, attract new customers, and increase order values.
 
 Pay Later messages are dynamic, enabling you to show your customers their specific Pay Later offer, based on the contents of their shopping cart.
@@ -29,6 +30,7 @@ Cart
 Checkout
 Shop (includes Search & Product Categories pages)
 Home
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/df3d1479-4b31-4936-90f9-9b36d4f8359f)
 
 The messaging can be configured in the text format with these settings
 
@@ -36,6 +38,7 @@ Messaging layout – The layout of the Pay Later message.
 Messaging logo – What logo does the Pay Later message contain. Only applicable when the Text layout style is selected.
 Messaging logo position – The position of the Pay Later logo. Only applicable, when the Text layout style is selected.
 Messaging text color – The color of the text. Only applicable, when the layout style Text is used.
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/3ee49989-9323-49e1-868f-3ed1c803896c)
 
 Messaging layout – The layout of the Pay Later message.
 Messaging Color – The color of the banner. Only applicable, when the layout style Banner is used.
@@ -44,6 +47,8 @@ Pay Later messaging customization options are [explained here](https://woo.com/d
 
 [Customize Messaging Per Location](https://woo.com/document/woocommerce-paypal-payments/#customize-messaging-per-location)
 By default, all Pay Later Messaging locations share the same styling configuration. The Customize Messaging Per Location setting enables customizations to the messaging for each enabled location.
+![image](https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/420df3a3-79bc-479a-9614-43906531c28f)
+
 </details>
 
 
