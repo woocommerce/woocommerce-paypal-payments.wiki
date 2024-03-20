@@ -2,8 +2,52 @@ This page lists features in the PayPal plugin that have been deprecated over tim
 Deprecated features are no longer recommended for use and may be removed in future versions. 
 Developers are advised to transition to newer alternatives as soon as possible.
 
+# Version 2.6.0 (2024-03-20)
+--- 
+**Feature name:** Legacy Pay Later messaging configuration
 
-# Version 2.3.0 (Release Date)
+**Purpose:** Allows merchants to configure Pay Later messaging style & locations.
+
+**Issue/PR:** [#2096](https://github.com/woocommerce/woocommerce-paypal-payments/pull/2096)
+
+**Reason for Deprecation:** PayPal provided a new feature with a JavaScript package - Pay Later messaging configurator
+
+**Alternative:** The new Pay Later messaging configurator replaces the old functionality.
+
+**Documentation:** 
+<details>
+  <summary>Click to reveal feature documentation</summary>
+[Pay Later Messaging](https://woo.com/document/woocommerce-paypal-payments/#pay-later-messaging-config)
+Pay Later messaging lets your buyers know they can buy now and pay later, if they check out with PayPal. Adding messaging to your website can help improve conversion, attract new customers, and increase order values.
+
+Pay Later messages are dynamic, enabling you to show your customers their specific Pay Later offer, based on the contents of their shopping cart.
+
+By default, the following Pay Later Messaging Locations are available:
+
+Single Product
+Cart
+Checkout
+Shop (includes Search & Product Categories pages)
+Home
+
+The messaging can be configured in the text format with these settings
+
+Messaging layout – The layout of the Pay Later message.
+Messaging logo – What logo does the Pay Later message contain. Only applicable when the Text layout style is selected.
+Messaging logo position – The position of the Pay Later logo. Only applicable, when the Text layout style is selected.
+Messaging text color – The color of the text. Only applicable, when the layout style Text is used.
+
+Messaging layout – The layout of the Pay Later message.
+Messaging Color – The color of the banner. Only applicable, when the layout style Banner is used.
+Messaging Ratio – The width/height ratio of the banner. Only applicable, when the layout style Banner is used.
+Pay Later messaging customization options are [explained here](https://woo.com/document/woocommerce-paypal-payments/#customize-pay-later-messaging).
+
+[Customize Messaging Per Location](https://woo.com/document/woocommerce-paypal-payments/#customize-messaging-per-location)
+By default, all Pay Later Messaging locations share the same styling configuration. The Customize Messaging Per Location setting enables customizations to the messaging for each enabled location.
+</details>
+
+
+# Version 2.3.0 (2023-09-26)
 --- 
 **Feature name:** Payment vaulted checker functionality 
 
