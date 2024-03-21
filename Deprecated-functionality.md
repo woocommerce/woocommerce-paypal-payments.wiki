@@ -12,7 +12,9 @@ Developers are advised to transition to newer alternatives as soon as possible.
 
 **Reason for Deprecation:** PayPal provided a new feature with a JavaScript package - Pay Later messaging configurator
 
-**Alternative:** The new Pay Later messaging configurator replaces the old functionality.
+**Alternative:** The new Pay Later messaging configurator replaces the old functionality. Use this snippet to restore the legacy configuration:
+
+`add_filter( 'woocommerce.feature-flags.woocommerce_paypal_payments.paylater_configurator_enabled', '__return_false' );`
 
 **Documentation:** 
 <details>
