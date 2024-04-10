@@ -634,3 +634,131 @@ The legacy Pay Later configuration can be restored with this code snippet:
 ```php
 add_filter( 'woocommerce.feature-flags.woocommerce_paypal_payments.paylater_configurator_enabled', '__return_false' );
 ```
+
+### Tweak fraud-prevention behavior
+Update 2.6.1 introduced new filters to modify the behavior for fraud-prevention-related behavior.
+
+By default the buyers PayPal account email address is displayed in the order details. Use this filter to hide this data.
+```php
+/**
+ * Disables the display of the PayPal email address in the order details.
+ *
+ * @param $show
+ * @return bool
+ */
+ add_filter( 'woocommerce_paypal_payments_order_details_show_paypal_email', function ( bool $show ) {
+    return false;
+} );
+```
+Configure the 3D Secure Contingency for Advanced Card Processing. This filter will override the configuration from the Advanced Card Processing settings.
+```php
+/**
+ * Configures the 3D Secure Contingency behavior for PayPal payments.
+ *
+ * @param $contingency [ NO_3D_SECURE | SCA_WHEN_REQUIRED | SCA_ALWAYS ]
+ * @return string
+ */
+add_filter( 'woocommerce_paypal_payments_three_d_secure_contingency', function ( string $contingency ) {
+    return 'SCA_ALWAYS';
+} );
+```
+Execute custom logic before 3D Secure.
+```php
+/**
+ * Executes custom logic right before the 3D Secure check is performed.
+ *
+ * @param $order
+ */
+add_action( 'woocommerce_paypal_payments_three_d_secure_before_check', function ( \WooCommerce\PayPalCommerce\ApiClient\Entity\Order $order ) {
+    // your code here ...
+} );
+```
+Execute custom logic after 3D Secure.
+```php
+/**
+ * Executes custom logic immediately after the 3D Secure check has been performed.
+ *
+ * @param $order
+ * @param $decision [ NO_DECISION = 0 | PROCCEED = 1 | REJECT = 2 | RETRY = 3 ]
+ */
+add_action( 'woocommerce_paypal_payments_three_d_secure_after_check', function ( \WooCommerce\PayPalCommerce\ApiClient\Entity\Order $order, int $decision ) {
+    // your code here ...
+}, 10, 2 );
+```
+Alters the decision made after 3D Secure.
+```php
+/**
+ * Filters and possibly alters the decision made after a 3D Secure check.
+ *
+ * @param $decision [ NO_DECISION = 0 | PROCCEED = 1 | REJECT = 2 | RETRY = 3 ]
+ * @param $order
+ * @return int
+ */
+add_filter( 'woocommerce_paypal_payments_three_d_secure_decision', function ( int $decision, \WooCommerce\PayPalCommerce\ApiClient\Entity\Order $order ) {
+    return 1;
+}, 10, 2 );
+```
+#### Example: Customizing 3D Secure Behavior Based on Order Total and Buyer Location
+This example demonstrates how to customize the 3D Secure process for PayPal payments in WooCommerce, based on the order total and the buyer's location. It includes three customizations:
+
+* **3D Secure Contingency Configuration**: Adjusts the need for 3D Secure authentication depending on the order's total price.
+* **Post-3D Secure Logic**: Implements custom logic immediately after the 3D Secure check, for additional order processing steps or logging.
+* **3D Secure Decision Alteration**: Overrides the decision from the 3D Secure check under specific conditions, such as high-value orders from certain locations.
+
+```php
+/**
+ * Adjusts the 3D Secure contingency based on the order total.
+ * Orders below €50 will bypass 3D Secure, while orders of €50 and above will always require 3D Secure authentication.
+ */
+add_filter( 'woocommerce_paypal_payments_three_d_secure_contingency', function ( $contingency ) {
+    global $woocommerce;
+    $cart_total = $woocommerce->cart->total;
+
+    if ($cart_total < 50) {
+        return 'NO_3D_SECURE';
+    }
+
+    return 'SCA_ALWAYS';
+} );
+```
+```php
+/**
+ * Adds an order note with the 3D Secure decision after the 3D Secure check.
+ * This is useful for record-keeping and provides clear communication to the site administrators
+ * regarding the 3D Secure verification status of each order.
+ */
+add_action( 'woocommerce_paypal_payments_three_d_secure_after_check', function ( $order, $decision ) {
+    // Mapping decision codes to readable outcomes
+    $decision_map = [
+        0 => 'NO_DECISION',
+        1 => 'PROCEED',
+        2 => 'REJECT',
+        3 => 'RETRY',
+    ];
+
+    $decision_text = isset($decision_map[$decision]) ? $decision_map[$decision] : 'UNKNOWN';
+
+    // Adding an order note with the 3D Secure decision
+    $order->add_order_note(sprintf(
+        '3D Secure decision: %s. Order ID: %s',
+        $decision_text,
+        $order->get_id()
+    ));
+}, 10, 2 );
+```
+```php
+/**
+ * Alters the 3D Secure decision for orders above €500 and buyers from Germany.
+ * In such cases, the order is always allowed to proceed.
+ */
+add_filter( 'woocommerce_paypal_payments_three_d_secure_decision', function ( $decision, $order ) {
+    $order_total = $order->get_total();
+    $shipping_country = $order->get_shipping_country();
+
+    if ($order_total > 500 && $shipping_country == 'DE') {
+        return 1; // PROCCEED
+    }
+
+    return $decision;
+}, 10, 2 );
+```
