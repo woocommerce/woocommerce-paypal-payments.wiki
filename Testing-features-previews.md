@@ -26,6 +26,23 @@ Recently released features:
 ***
 
 
+## How to test the new settings UI as an existing user
+
+Starting with PayPal Payments version 3.0.0, a completely redesigned settings interface is available for new plugin setups.
+To see the new UI, either install the plugin on a new site or clear the plugin settings from the Connection settings tab for existing installations.
+
+Alternatively, these code snippets can be used in a plugin to:
+
+**Force enable the new UI:**
+```php
+add_filter('woocommerce.feature-flags.woocommerce_paypal_payments.settings_enabled', '__return_true');
+```
+**Force disable the new UI:**
+```php
+add_filter('woocommerce.feature-flags.woocommerce_paypal_payments.settings_enabled', '__return_false');
+```
+
+
 ## How to test Hosted Card Fields
 
 ### The Purpose of the Hosted Card Fields
