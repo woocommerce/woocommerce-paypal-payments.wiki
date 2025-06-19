@@ -15,45 +15,6 @@ These kinds of errors may be caused by a compatibility issue with a third-party 
 
 Usually, following [advanced troubleshooting steps](https://github.com/woocommerce/woocommerce-paypal-payments/wiki/Advanced-Troubleshooting) helps to isolate the cause of the problem.
 
-# Could not retrieve order.
-
-The error message `Could not retrieve order` may manifest due to various reasons. However, a common cause is a malfunction of the [smart button replacement on the Checkout page](https://woocommerce.com/document/woocommerce-paypal-payments/#paypal-on-checkout-page), which can inadvertently lead the buyer to use the traditional "Place order" button. This issue arises because PayPal Payments is designed to process orders through the PayPal smart buttons, creating a failed order scenario if the regular "Place order" button is used instead.
-
-When the PayPal buttons are enabled on a specific page, such as the Checkout page, the plugin loads the `button.js` file. This script is responsible for a range of tasks, including concealing the standard "Place order" button, displaying a loading spinner, and initiating the PayPal button script.
-
-Occasionally, the `button.js` might not be correctly enqueued due to various factors, such as [caching or minification conflicts](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-paypal-smart-buttons-not-loading). The button.js should not be cached, minified, or delivered via CDN to avoid such problems. Similarly, issues like passing invalid data to PayPal (like an [unsupported currency](https://woocommerce.com/document/woocommerce-paypal-payments/#faq-which-currencies-are-supported)) can prevent the proper loading of the PayPal buttons. 
-If the "Place order" button is present on the PayPal gateway and a buyer clicks it, it triggers the `Could not retrieve order` error. Technically, the "Place order" button isn't designed to work under such conditions.
-
-To troubleshoot and rectify this issue, follow these steps:
-
-* From the Network tab in the browser console, verify the `button.js` script is loaded
-* The `button.js` script should result in the PayPal script `js?client-id=` loading:
-<a href="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/937b4801-cdab-4ba8-bc30-65ce1c9df451" target="_blank">
-  <img src="https://github.com/woocommerce/woocommerce-paypal-payments/assets/70433191/937b4801-cdab-4ba8-bc30-65ce1c9df451" width="800" height="auto">
-</a>
-
-
-* When the PayPal button script loads, verify if the PayPal smart buttons are visible on your Checkout page.
-* If they are, test if the error occurs when clicking the PayPal button or completing a PayPal payment.
-* If the regular "Place order" button appears instead of the PayPal button, there might be an error on your site causing this issue.
-
-Potential causes to investigate include:
-
-* JavaScript console errors present on the Checkout page.
-* Conflicts with other plugins or themes, particularly those involving caching, minification, or security plugins.
-* Utilization of an unsupported browser, such as outdated mobile Safari versions or IE11.
-* Disabled JavaScript in the browser (as PayPal requires JavaScript for operation).
-* For sporadic error occurrences, suggest to buyers the use of modern browsers like Chrome or Firefox.
-
-Things to try if the above information did not help:
-
-* remove/add any entry to the Hide Funding Source(s) setting in the Standard Payments tab and save the settings, visit Checkout again
-* change any button style setting (e.g. Layout or Color)
-
-By following these steps, you should generally be able to figure out the cause of the error and deploy an appropriate solution.
-
-Should you still face difficulties in diagnosing the issue, please [contact our support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) for further assistance.
-
 # The payee does not have a PayPal account.
 This error can occur either when the API credentials are invalid, or the merchant’s PayPal account is not verified.
 
