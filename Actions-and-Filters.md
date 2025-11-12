@@ -233,6 +233,82 @@ function customize_paypal_order( $patches_array ) {
 }
 add_filter( 'ppcp_patch_order_request_body_data', 'customize_paypal_order', 10 );
 ```
+### Intercept PayPal order creation requests
+
+`do_action( 'woocommerce_paypal_payments_create_order_request_started', array $data )`
+
+This action fires at the very beginning of the PayPal order creation process (before any API calls are made), allowing you to intercept and validate request data. You can use it to implement custom validation logic, fraud protection, or modify the order creation flow.
+
+**Parameters**:
+- `$data` (array): The complete request data including:
+  - `context` - Where the order is being created from (checkout, cart, product, pay-now, etc.)
+  - `payment_method` - The WooCommerce payment method ID
+  - `funding_source` - The PayPal funding source (paypal, card, venmo, etc.)
+
+**Example use case: Implementing reCAPTCHA validation**
+
+This example shows how the fraud protection module uses this hook to validate reCAPTCHA tokens before allowing order creation:
+
+```php
+add_action( 'woocommerce_paypal_payments_create_order_request_started', function ( array $data ) {
+    // Extract custom data sent from frontend
+    $recaptcha_token = $data['recaptcha_token'] ?? '';
+
+    if ( empty( $recaptcha_token ) ) {
+        wp_send_json_error(
+            array(
+                'name'    => 'recaptcha_missing_token',
+                'message' => __( 'Security verification required.', 'your-text-domain' ),
+                'code'    => 400,
+            ),
+            400
+        );
+        exit; // Execution stops here
+    }
+
+    // Verify token with Google's reCAPTCHA API
+    $response = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array(
+        'body' => array(
+            'secret'   => 'your_secret_key',
+            'response' => $recaptcha_token,
+        ),
+    ) );
+
+    $result = json_decode( wp_remote_retrieve_body( $response ), true );
+
+    // For v3: check score threshold
+    if ( isset( $result['score'] ) && $result['score'] < 0.5 ) {
+        wp_send_json_error(
+            array(
+                'name'    => 'recaptcha_verification_failed',
+                'message' => __( 'Security verification failed.', 'your-text-domain' ),
+                'code'    => 403,
+            ),
+            403
+        );
+    }
+
+    // Validation passed - order creation continues normally
+}, 10, 1 );
+```
+
+To send custom data from your frontend JavaScript, intercept the request to `ppc-create-order`:
+
+```javascript
+// Add reCAPTCHA token to order creation requests
+const originalFetch = window.fetch;
+window.fetch = async function(url, options) {
+    if (url && url.includes('ppc-create-order')) {
+        const token = await grecaptcha.execute('your_site_key', { action: 'checkout' });
+        const body = new URLSearchParams(options.body);
+        body.append('recaptcha_token', token);
+        options.body = body.toString();
+    }
+    return originalFetch(url, options);
+};
+```
+
+**Reference**: See the fraud protection module (`/modules/ppcp-fraud-protection/`) for a complete implementation including v2 fallback, caching, and order meta storage.
 
 ***
 ## Order management
