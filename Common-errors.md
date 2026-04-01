@@ -89,16 +89,16 @@ Alternatively, enabling the [basic validation](https://github.com/woocommerce/wo
 
 # Known issue: Fatal error when updating via .zip file upload
 
-When updating from version 2.x or 3.x to 4.x by manually uploading the `.zip` file through **Plugins → Add New → Upload Plugin**, WordPress may display a fatal error at the bottom of the "Update completed" page and send an automated email to the site administrator with the subject "Your site is experiencing a technical issue". The mail may contain error details like these:
+When updating from version 2.x or 3.x to 4.x by manually uploading the `.zip` file through **Plugins → Add New → Upload Plugin**, WordPress may display a fatal error at the bottom of the "Update completed" page and send an automated email to the site administrator with the subject "Your site is experiencing a technical issue". The mail may contain error details like these, but the actual error message may vary:
 ```php
 PHP Fatal error: Uncaught TypeError: WooCommerce\PayPalCommerce\Settings\Endpoint\RefreshFeatureStatusEndpoint::__construct(): Argument #1 ($cache) must be of type WooCommerce\PayPalCommerce\ApiClient\Helper\Cache, WooCommerce\PayPalCommerce\WcGateway\Settings\Settings given, called in .../modules/ppcp-settings/services.php on line 175 and defined in .../modules/ppcp-settings/src/Endpoint/RefreshFeatureStatusEndpoint.php:51
 ``` 
 
 **This error is harmless and can be ignored.** It is a one-time occurrence caused by the old plugin code clashing with new files during the upload process. It will not appear again after the update completes, and it has no effect on plugin functionality or site stability.
 
-**This does not affect:**
+**This error does not occur during:**
 * Auto-updates
 * Updates via the Plugins page ("Update now" link)
 * Updates via Dashboard → Updates
 
-It occurs exclusively when a `.zip` file is manually uploaded while an older version of the plugin is already active.
+It occurs exclusively when a `.zip` file is manually uploaded while an older version of the plugin is already active. The error can be avoided by first deactivating the PayPal Payments plugin before manually uploading the 4.x `.zip` file.
