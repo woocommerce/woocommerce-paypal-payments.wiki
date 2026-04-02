@@ -89,7 +89,7 @@ Alternatively, enabling the [basic validation](https://github.com/woocommerce/wo
 
 # Known issue: Fatal error when updating via .zip file upload
 
-When updating from version 2.x or 3.x to 4.x by manually uploading the `.zip` file through **Plugins → Add New → Upload Plugin**, WordPress may display a fatal error at the bottom of the "Update completed" page and send an automated email to the site administrator with the subject "Your site is experiencing a technical issue". The mail may contain error details like these, but the actual error message may vary:
+When updating from version 2.x or 3.x to 4.x by manually uploading the `.zip` file through **Plugins → Add New → Upload Plugin** or via Dashboard → Updates, WordPress may display a fatal error at the bottom of the "Update completed" page and send an automated email to the site administrator with the subject "Your site is experiencing a technical issue". The mail may contain error details like these, but the actual error message may vary:
 ```php
 PHP Fatal error: Uncaught TypeError: WooCommerce\PayPalCommerce\Settings\Endpoint\RefreshFeatureStatusEndpoint::__construct(): Argument #1 ($cache) must be of type WooCommerce\PayPalCommerce\ApiClient\Helper\Cache, WooCommerce\PayPalCommerce\WcGateway\Settings\Settings given, called in .../modules/ppcp-settings/services.php on line 175 and defined in .../modules/ppcp-settings/src/Endpoint/RefreshFeatureStatusEndpoint.php:51
 ``` 
