@@ -106,8 +106,9 @@ It occurs exclusively when a `.zip` file is manually uploaded while an older ver
 # Gateway activation email from WooCommerce after updating to 4.x
 
 When updating from 2.x or 3.x to 4.x, merchants who previously had APMs (Alternative Payment Methods) enabled (opt-out by default) will have separate APM gateways automatically enabled. This may trigger a WooCommerce email like "_Payment gateway 'Przelewy24 (via PayPal)' enabled_".
-This is expected. APM smart buttons are no longer supported in the new UI and are converted to individual WooCommerce gateways. No new payment methods are being activated — only the visibility changes.
-Some users may not have been aware that PayPal Payments enables multiple payment methods beyond PayPal by default. APMs like iDEAL, Bancontact, or Przelewy24 were always part of the default configuration for eligible merchants, just not always visible as separate checkout options.
+
+This is expected. Legacy APM smart buttons are no longer supported in the new UI and have been converted to individual WooCommerce gateways with dedicated controls. **No new payment methods are being activated; only the visibility of previously enabled ones changes.**
+Some users may not have been aware that PayPal Payments enables multiple payment methods beyond PayPal by default. APMs like iDEAL, Bancontact, or Przelewy24 were always part of the default configuration for merchants in supported countries, but their visibility was quite limited.
 
 ### **Legacy behavior**
 
