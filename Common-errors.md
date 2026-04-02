@@ -102,3 +102,21 @@ PHP Fatal error: Uncaught TypeError: WooCommerce\PayPalCommerce\Settings\Endpoin
 * Updates via Dashboard → Updates
 
 It occurs exclusively when a `.zip` file is manually uploaded while an older version of the plugin is already active. The error can be avoided by first deactivating the PayPal Payments plugin before manually uploading the 4.x `.zip` file.
+
+# Gateway activation email from WooCommerce after updating to 4.x
+
+When updating from 2.x or 3.x to 4.x, merchants who previously had APMs (Alternative Payment Methods) enabled (opt-out by default) will have separate APM gateways automatically enabled. This may trigger a WooCommerce email like "_Payment gateway 'Przelewy24 (via PayPal)' enabled_".
+This is expected. APM smart buttons are no longer supported in the new UI and are converted to individual WooCommerce gateways. No new payment methods are being activated — only the visibility changes.
+Some users may not have been aware that PayPal Payments enables multiple payment methods beyond PayPal by default. APMs like iDEAL, Bancontact, or Przelewy24 were always part of the default configuration for eligible merchants, just not always visible as separate checkout options.
+
+### **Legacy behavior**
+
+* APMs appeared as additional buttons inside the PayPal button stack
+* Visibility was controlled by the buyer's IP address (e.g. Dutch IP for iDEAL)
+* Not always listed as separate gateways in WooCommerce settings
+
+### **New UI behavior**
+
+* APMs are individual WooCommerce payment gateways
+* Visibility is determined by the buyer's billing country
+* Shown as separate entries in WooCommerce settings (more visible to merchants and eligible buyers)
