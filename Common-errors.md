@@ -3,6 +3,51 @@ The error message may be the same for two different users, but the cause of it c
 
 Please [get in touch with the support team](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) when it is not clear how the error you experience could be resolved.
 
+# INSTRUMENT_DECLINED
+
+The error `INSTRUMENT_DECLINED` is returned by PayPal with the message:
+
+> The instrument presented was either declined by the processor or bank, or it can't be used for this payment.
+
+**This is a payment decline, not a store misconfiguration.** PayPal, the buyer's card issuer, or the processing bank refused the funding instrument the buyer selected. The decision is made outside of WooCommerce and outside of the plugin, so it cannot be resolved by changing plugin settings, downgrading the plugin, or reconnecting the PayPal account.
+
+Common reasons on the buyer's side include insufficient funds or credit limit, an expired or blocked card, bank-side fraud-prevention rules, a card type or currency the issuer does not allow for this transaction, or a Pay Later application that was not approved.
+
+## How the plugin handles the decline
+
+`INSTRUMENT_DECLINED` is treated as a **recoverable** error. The buyer is sent back to PayPal to select a different funding source. The decline is recorded as an order note.
+
+## What merchants can do
+
+1. **Check the order notes.** Confirm the recorded reason is really `INSTRUMENT_DECLINED` and not a different error.
+2. **Collect the Debug ID.** Go to **WooCommerce → Status → Logs** and open the latest `woocommerce-paypal-payments` log. Each failed request contains a PayPal Debug ID. PayPal support cannot investigate a decline without it. **Debug IDs expire after roughly 48 hours**, so collect them while the failures are recent.
+3. **Contact [PayPal Merchant Technical Support](https://www.paypal.com/smarthelp/contact-us/)** with the Debug IDs, the affected transaction dates and the payment method used. Only PayPal can see the processor and issuer response behind the decline.
+4. **Advise the buyer** to complete the order with a different payment method, or to contact their bank or card issuer if the decline repeats.
+
+## What to expect from the investigation
+
+In many cases PayPal will confirm that the transaction was declined by the card issuer or by risk-review rules, and no further action is available to the merchant. That is a legitimate outcome rather than an unfinished investigation. Declines are a normal part of card processing, and a low background rate of `INSTRUMENT_DECLINED` is expected on any store.
+
+Escalate to us via [support](https://woocommerce.com/document/woocommerce-paypal-payments/#get-help) if the decline rate rises sharply without a matching change in traffic, if declines are concentrated on a single payment method (for example only Pay Later), or if PayPal confirms the transaction was approved on their side while the WooCommerce order still shows as **Failed**.
+
+# PAYMENT_DENIED
+
+The error `PAYMENT_DENIED` means PayPal refused the payment. Like [`INSTRUMENT_DECLINED`](#instrument_declined), this is a decision made on PayPal's side and cannot be resolved through plugin settings.
+
+The difference is where the block usually sits. `INSTRUMENT_DECLINED` typically points at the funding instrument (card, bank, credit line). `PAYMENT_DENIED` is more often tied to the state of the buyer's PayPal account or to PayPal's own risk review.
+
+Per [PayPal's guidance](https://www.paypal.com/us/cshelp/article/why-did-i-get-the-payment_denied-api-response-or-my-customers-card-declined--ts1061), typical causes are:
+
+* the payment was declined by the bank, card issuer or PayPal
+* the card is expired, or the billing address is outdated
+* the buyer's PayPal account is limited
+* the buyer still needs to confirm their identity, email address or card with PayPal
+
+## What merchants can do
+
+Most causes are on the buyer's side and only the buyer can clear them. Ask the buyer to check their PayPal account for pending confirmations or limitations, or to contact [PayPal Customer Support](https://www.paypal.com/us/smarthelp/contact-us).
+
+**PayPal will not share the reason for a denial with the merchant.** Consumer privacy rules prevent it, so a support request from the merchant side will usually not produce a cause. Collect the Debug ID from **WooCommerce → Status → Logs** (source `woocommerce-paypal-payments`) and contact [PayPal Merchant Technical Support](https://www.paypal.com/smarthelp/contact-us/) only if the denials are widespread rather than tied to individual buyers. Debug IDs expire after roughly 48 hours.
 # Something went wrong. Please try again or choose another payment source.
 This generic error can be caused by various factors, including but not limited to:
 
